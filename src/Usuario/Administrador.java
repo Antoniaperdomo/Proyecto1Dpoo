@@ -554,5 +554,12 @@ public class Administrador extends Usuario {
 	public InscripcionTorneo retirarExterno(Torneo torneo, Externo externo) {
 		return torneo.retirarParticipante(externo);
 	}
+	//Nuevo metodo reactivar equipo
+	public void reactivarEquipo(Equipo equipo) {
+		if (equipo.isActivo()) {
+			throw new IllegalStateException("El equipo " + equipo.getNombre() + " ya está activo");
+		}
+		equipo.setActivo(true);
+	}
 
 }

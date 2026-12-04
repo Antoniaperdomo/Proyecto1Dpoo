@@ -39,6 +39,8 @@ public class PanelEquiposAdmin extends PanelDeporteBase {
 
 	private final JComboBox<String> comboEquipoBaja = new JComboBox<String>();
 	private ArrayList<Equipo> equiposBaja = new ArrayList<Equipo>();
+	private final JComboBox<String> comboEquipoReactivar = new JComboBox<String>();
+	private ArrayList<Equipo> equiposInactivos = new ArrayList<Equipo>();
 
 	private final DefaultTableModel modelo = modeloTabla(
 			new String[] { "Nombre", "Deporte", "Categoría", "Jugadores", "Estado" });
@@ -50,6 +52,13 @@ public class PanelEquiposAdmin extends PanelDeporteBase {
 		llenarComboEquipos(comboEquipoInscribir, equiposInscribir);
 		equiposBaja = equiposActivos();
 		llenarComboEquipos(comboEquipoBaja, equiposBaja);
+		equiposInactivos = new ArrayList<Equipo>();
+		for (Equipo e : datos.getEquipos()) {
+			if (!e.isActivo()) {
+				equiposInactivos.add(e);
+			}
+		}
+		llenarComboEquipos(comboEquipoReactivar, equiposInactivos);
 		socios = sociosActivos();
 		llenarComboSocios(comboSocio, socios);
 
@@ -134,6 +143,21 @@ public class PanelEquiposAdmin extends PanelDeporteBase {
 		mostrarTexto("Equipo " + equipo.getNombre(), texto);
 	}
 
+	private void reactivar() {
+		Equipo equipo = elegido(comboEquipoReactivar, equiposInactivos);
+		if (equipo == null) {
+			error("No hay equipos dados de baja");
+			return;
+		}
+		try {
+			admin.reactivarEquipo(equipo);
+			info("El equipo " + equipo.getNombre() + " está activo otra vez.");
+			refrescar();
+		} catch (IllegalArgumentException | IllegalStateException ex) {
+			error(ex.getMessage());
+		}
+	}
+
 	public PanelEquiposAdmin(DatosClub datos, Administrador admin) {
 		super(datos);
 		this.admin = admin;
@@ -154,11 +178,13 @@ public class PanelEquiposAdmin extends PanelDeporteBase {
 				fila(new Component[] { new JLabel("Posición:"), campoPosicion, new JLabel("Camiseta:"), spinnerCamiseta,
 						botonInscribir }) });
 
+		JButton botonReactivar = new JButton("Reactivar");
+		botonReactivar.addActionListener(e -> reactivar());
 		JButton botonBaja = new JButton("Dar de baja");
 		botonBaja.addActionListener(e -> darDeBaja());
-		JPanel baja = seccion("Dar de baja un equipo",
-				new JPanel[] { fila(new Component[] { new JLabel("Equipo:"), comboEquipoBaja, botonBaja }) });
-
+		JPanel baja = seccion("Dar de baja o reactivar un equipo", new JPanel[] {
+				fila(new Component[] { new JLabel("Equipo:"), comboEquipoBaja, botonBaja }),
+				fila(new Component[] { new JLabel("Equipo de baja:"), comboEquipoReactivar, botonReactivar }) });
 		add(columna(new JPanel[] { crear, inscribir, baja }), BorderLayout.NORTH);
 
 		add(new JScrollPane(tabla), BorderLayout.CENTER);
