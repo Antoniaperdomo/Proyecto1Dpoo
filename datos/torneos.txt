@@ -1,0 +1,1 @@
+# id;tipo;nombre;deporte;categoria;nivel;modalidad;cupos;fechaInicio;fechaLimiteReserva;tarifa;porcentajeBono;estado;rondaActual;avanzan;premios
