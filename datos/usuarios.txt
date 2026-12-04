@@ -1,6 +1,6 @@
 # tipo;id;nombre;login;password;fechaNacimiento;fechaContratacion;puntosFidelidad;activo;estudianteUniversidad
 ADMINISTRADOR;1;Admin Club;admin;1234;1980-01-01 00:00:00;;;;
-SOCIO;10;Ana Socia;ana;1234;1990-01-10 00:00:00;;500;true;
+SOCIO;10;Ana Socia;ana;1234;1990-01-10 00:00:00;;4038;true;
 SOCIO;11;Luis Socio;luis;1234;1991-02-11 00:00:00;;0;true;
 SOCIO;12;Maria Lopez;maria;1234;1992-03-12 00:00:00;;0;true;
 SOCIO;13;Pedro Ruiz;pedro;1234;1993-04-13 00:00:00;;0;true;

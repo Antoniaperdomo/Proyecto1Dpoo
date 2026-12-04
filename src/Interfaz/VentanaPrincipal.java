@@ -68,7 +68,7 @@ public class VentanaPrincipal extends JFrame {
 		t.addTab("Comprar", new PanelComprar(datos, usuario)); // David
 		t.addTab("Torneos", new PanelTorneosParticipantes(datos, (Participante) usuario, true)); // Fede
 		if (usuario instanceof Entrenador) {
-			t.addTab("Entrenamientos", new PanelPendiente("Entrenador: sesiones y asistencia")); // David
+			t.addTab("Entrenamientos", new PanelEntrenamientos(datos, usuario)); // David
 		}
 	}
 

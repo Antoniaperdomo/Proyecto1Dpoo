@@ -23,3 +23,5 @@
 12;Galletas;2
 13;Pelotas;1
 13;Raqueta;1
+14;Raqueta;1
+15;Galletas;1

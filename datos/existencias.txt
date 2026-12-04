@@ -1,4 +1,4 @@
 # articulo;ubicacion;cantidad
-Raqueta;Tienda;7
+Raqueta;Tienda;6
 Raqueta;Bodega;8
 Pelotas;Tienda;3
