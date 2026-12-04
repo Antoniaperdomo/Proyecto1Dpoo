@@ -10,7 +10,6 @@ import Tienda.Producto;
 import Tienda.Ubicacion;
 import Usuario.Administrador;
 
-/** Admin: ver el inventario, reabastecer un articulo y moverlo entre ubicaciones. */
 public class PanelAdminInventario extends JPanel {
 	private final DatosClub datos;
 	private final Administrador admin;
