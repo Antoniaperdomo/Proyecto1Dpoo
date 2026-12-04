@@ -5,21 +5,21 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.swing.JPanel;
 
-public class GraficaPastel extends JPanel{
+public class GraficaPastel extends JPanel {
 	private String titulo;
 	private Map<String, Double> datos = new LinkedHashMap<>();
-	
+
 	public GraficaPastel(String titulo) {
 		this.titulo = titulo;
 		setBackground(Color.WHITE);
 		setPreferredSize(new Dimension(420, 320));
 	}
-	
-	public void setDatos(Map<String, Double>datos) {
+
+	public void setDatos(Map<String, Double> datos) {
 		this.datos = datos;
 		repaint();
 	}
-	
+
 	@Override
 	protected void paintComponent(Graphics g0) {
 		super.paintComponent(g0);
@@ -30,13 +30,15 @@ public class GraficaPastel extends JPanel{
 		g.setFont(getFont().deriveFont(12f));
 
 		double total = 0;
-		for (double v : datos.values()) total += v;
+		for (double v : datos.values())
+			total += v;
 		if (total <= 0) {
 			g.drawString("Sin datos", 10, 45);
 			return;
 		}
 		int lado = Math.min(getWidth() - 180, getHeight() - 50);
-		if (lado < 40) lado = 40;
+		if (lado < 40)
+			lado = 40;
 		int x = 15, y = 35;
 		double angulo = 90; // empieza arriba
 		int i = 0;
@@ -58,6 +60,5 @@ public class GraficaPastel extends JPanel{
 	private static String fmt(double v) {
 		return v == Math.rint(v) ? String.valueOf((long) v) : String.format("%.2f", v);
 	}
-	
 
 }

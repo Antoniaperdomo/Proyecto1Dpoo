@@ -1,6 +1,7 @@
 package Interfaz;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.Date;
@@ -318,6 +319,12 @@ public class PanelTorneosAdmin extends PanelDeporteBase {
 		}
 	}
 
+	@Override
+	public void refrescar() {
+		mostrados = torneosFiltrados(filtro(textoElegido(comboEstado)), null, null);
+		llenarTablaTorneos(modelo, mostrados, null);
+	}
+
 	public PanelTorneosAdmin(DatosClub datos, Administrador admin) {
 		super(datos);
 		this.admin = admin;
@@ -330,14 +337,17 @@ public class PanelTorneosAdmin extends PanelDeporteBase {
 		comboEstado.addActionListener(e -> refrescar());
 
 		JPanel crear = seccion("Crear un torneo",
-				fila(new JLabel("Tipo:"), comboTipo, new JLabel("Nombre:"), campoNombre, new JLabel("Deporte:"),
-						comboDeporte, new JLabel("Categoría:"), comboCategoria),
-				fila(new JLabel("Nivel:"), comboNivel, new JLabel("Modalidad:"), comboModalidad, new JLabel("Cupos:"),
-						spinnerCupos, new JLabel("Inicio:"), campoInicio, new JLabel("Límite reserva:"), campoLimite),
-				fila(new JLabel("Tarifa (competitivo):"), campoTarifa, new JLabel("Bono % (recreativo):"), spinnerBono,
-						botonCrear));
-		JPanel filtro = seccion("Ver torneos", fila(new JLabel("Estado:"), comboEstado));
-		add(columna(crear, filtro), BorderLayout.NORTH);
+				new JPanel[] {
+						fila(new Component[] { new JLabel("Tipo:"), comboTipo, new JLabel("Nombre:"), campoNombre,
+								new JLabel("Deporte:"), comboDeporte, new JLabel("Categoría:"), comboCategoria }),
+						fila(new Component[] { new JLabel("Nivel:"), comboNivel, new JLabel("Modalidad:"),
+								comboModalidad, new JLabel("Cupos:"), spinnerCupos, new JLabel("Inicio:"), campoInicio,
+								new JLabel("Límite reserva:"), campoLimite }),
+						fila(new Component[] { new JLabel("Tarifa (competitivo):"), campoTarifa,
+								new JLabel("Bono % (recreativo):"), spinnerBono, botonCrear }) });
+		JPanel filtro = seccion("Ver torneos",
+				new JPanel[] { fila(new Component[] { new JLabel("Estado:"), comboEstado }) });
+		add(columna(new JPanel[] { crear, filtro }), BorderLayout.NORTH);
 
 		add(tablaConTitulo("Torneos (seleccione uno y use los botones)", tabla), BorderLayout.CENTER);
 
@@ -355,18 +365,16 @@ public class PanelTorneosAdmin extends PanelDeporteBase {
 		botonInscribirExterno.addActionListener(e -> inscribirExterno());
 		JButton botonRetirarExterno = new JButton("Retirar externo");
 		botonRetirarExterno.addActionListener(e -> retirarExterno());
-		add(columna(seccion("Torneo seleccionado", fila(botonHistorial, botonIniciar, botonResultado, botonFinalizar)),
-				seccion("Participantes externos", fila(botonNuevoExterno, botonInscribirExterno, botonRetirarExterno))),
+		add(columna(new JPanel[] {
+				seccion("Torneo seleccionado",
+						new JPanel[] { fila(
+								new Component[] { botonHistorial, botonIniciar, botonResultado, botonFinalizar }) }),
+				seccion("Participantes externos", new JPanel[] {
+						fila(new Component[] { botonNuevoExterno, botonInscribirExterno, botonRetirarExterno }) }) }),
 				BorderLayout.SOUTH);
 
 		ajustarCampos();
 		refrescar();
-	}
-
-	@Override
-	public void refrescar() {
-		mostrados = torneosFiltrados(filtro(textoElegido(comboEstado)), null, null);
-		llenarTablaTorneos(modelo, mostrados, null);
 	}
 
 }

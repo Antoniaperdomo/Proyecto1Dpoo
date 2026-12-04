@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import Usuario.Socio;
 
 public class RegistroVentasTest {
-	
+
 	private RegistroVentas registro;
 	private Socio socio;
 	private Articulo camiseta;

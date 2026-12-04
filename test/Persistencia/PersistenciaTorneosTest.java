@@ -22,7 +22,7 @@ import Usuario.Externo;
 import Usuario.Socio;
 
 public class PersistenciaTorneosTest {
-	
+
 	private Path carpeta;
 	private DatosClub datos;
 

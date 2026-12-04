@@ -24,8 +24,8 @@ public class Historia20y21ExternosTest {
 	}
 
 	private Externo registrar(int id) {
-		return admin.registrarExterno(usuarios, id, "Externo" + id, "externo" + id, "1234",
-				Fixture.fecha("1995-05-05"), id % 2 == 0);
+		return admin.registrarExterno(usuarios, id, "Externo" + id, "externo" + id, "1234", Fixture.fecha("1995-05-05"),
+				id % 2 == 0);
 	}
 
 	// HU20
@@ -132,12 +132,11 @@ public class Historia20y21ExternosTest {
 		Externo otro = registrar(11);
 		assertThrows(IllegalStateException.class, () -> admin.inscribirExterno(t, otro, DeporteIndividual.AVANZADO,
 				null, usuarios, socios, Fixture.ANTES_DEL_LIMITE));
-		admin.inscribirExterno(t, otro, DeporteIndividual.INTERMEDIO, null, usuarios, socios,
-				Fixture.ANTES_DEL_LIMITE);
+		admin.inscribirExterno(t, otro, DeporteIndividual.INTERMEDIO, null, usuarios, socios, Fixture.ANTES_DEL_LIMITE);
 		t.iniciar();
 		Externo tarde = registrar(12);
-		assertThrows(IllegalStateException.class, () -> admin.inscribirExterno(t, tarde,
-				DeporteIndividual.INTERMEDIO, null, usuarios, socios, Fixture.ANTES_DEL_LIMITE));
+		assertThrows(IllegalStateException.class, () -> admin.inscribirExterno(t, tarde, DeporteIndividual.INTERMEDIO,
+				null, usuarios, socios, Fixture.ANTES_DEL_LIMITE));
 	}
 
 	@Test

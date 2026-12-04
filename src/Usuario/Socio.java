@@ -57,8 +57,6 @@ public class Socio extends Usuario implements Comprador, Participante {
 		this.activo = activo;
 	}
 
-	
-
 	public ArrayList<Equipo> getEquipos() {
 		return equipos;
 	}
@@ -167,35 +165,33 @@ public class Socio extends Usuario implements Comprador, Participante {
 	public void agregarPartidoPractica(PartidoPractica partido) {
 		partidosPractica.add(partido);
 	}
-	
+
 	// HU28: bonos de descuento ganados en torneos recreativos
-		public ArrayList<BonoDescuento> getBonos() {
-			return bonos;
-		}
+	public ArrayList<BonoDescuento> getBonos() {
+		return bonos;
+	}
 
-		public void agregarBono(BonoDescuento bono) {
-			if (bono == null) {
-				throw new IllegalArgumentException("El bono es obligatorio");
-			}
-			bonos.add(bono);
+	public void agregarBono(BonoDescuento bono) {
+		if (bono == null) {
+			throw new IllegalArgumentException("El bono es obligatorio");
 		}
+		bonos.add(bono);
+	}
 
-		public ArrayList<BonoDescuento> getBonosDisponibles() {
-			ArrayList<BonoDescuento> disponibles = new ArrayList<BonoDescuento>();
-			for (BonoDescuento b : bonos) {
-				if (!b.isUsado()) {
-					disponibles.add(b);
-				}
+	public ArrayList<BonoDescuento> getBonosDisponibles() {
+		ArrayList<BonoDescuento> disponibles = new ArrayList<BonoDescuento>();
+		for (BonoDescuento b : bonos) {
+			if (!b.isUsado()) {
+				disponibles.add(b);
 			}
-			return disponibles;
 		}
-	
+		return disponibles;
+	}
 
 	private void verificarActivo() {
 		if (!activo) {
 			throw new IllegalStateException("El socio está dado de baja");
 		}
 	}
-	
-	
+
 }

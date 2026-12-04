@@ -106,9 +106,9 @@ public class DatosClub {
 	public RegistroVentas getRegistroVentas() {
 		return registroVentas;
 	}
-	
-	public ArrayList<Torneo> getTorneos() {   // junto a los otros getters
-	    return torneos;
+
+	public ArrayList<Torneo> getTorneos() { // junto a los otros getters
+		return torneos;
 	}
 
 	// búsquedas por llave (devuelven null si no existe)
@@ -167,7 +167,7 @@ public class DatosClub {
 	public Instalacion buscarInstalacion(String nombre) {
 		for (Instalacion i : instalaciones) {
 			if (i.getNombre().equals(nombre)) {
-				return i; 
+				return i;
 			}
 		}
 		return null;

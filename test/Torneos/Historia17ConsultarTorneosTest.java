@@ -61,8 +61,8 @@ public class Historia17ConsultarTorneosTest {
 
 	@Test
 	public void sinTorneosAbiertosInformaQueNoHay() {
-		assertEquals("No hay torneos disponibles.", CatalogoTorneos.listar(CatalogoTorneos.filtrar(torneos,
-				Torneo.FINALIZADO, null, null)));
+		assertEquals("No hay torneos disponibles.",
+				CatalogoTorneos.listar(CatalogoTorneos.filtrar(torneos, Torneo.FINALIZADO, null, null)));
 	}
 
 	@Test

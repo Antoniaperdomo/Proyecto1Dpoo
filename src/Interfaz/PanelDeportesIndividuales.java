@@ -1,6 +1,7 @@
 package Interfaz;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 
@@ -74,10 +75,13 @@ public class PanelDeportesIndividuales extends PanelDeporteBase {
 		JButton botonInscribir = new JButton("Inscribirme");
 		botonInscribir.addActionListener(e -> inscribirme());
 		comboRanking.addActionListener(e -> llenarRanking());
-		add(columna(
+		add(columna(new JPanel[] {
 				seccion("Inscribirme en una disciplina",
-						fila(new JLabel("Disciplina:"), comboInscribir, botonInscribir)),
-				seccion("Ranking del club", fila(new JLabel("Ver ranking de:"), comboRanking))), BorderLayout.NORTH);
+						new JPanel[] {
+								fila(new Component[] { new JLabel("Disciplina:"), comboInscribir, botonInscribir }) }),
+				seccion("Ranking del club",
+						new JPanel[] { fila(new Component[] { new JLabel("Ver ranking de:"), comboRanking }) }) }),
+				BorderLayout.NORTH);
 
 		JPanel tablas = new JPanel(new GridLayout(2, 1));
 		tablas.add(tablaConTitulo("Mis inscripciones", new JTable(modeloMias)));

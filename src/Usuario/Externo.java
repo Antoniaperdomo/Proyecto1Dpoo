@@ -20,6 +20,5 @@ public class Externo extends Usuario implements Participante {
 	public void setEstudianteUniversidad(boolean estudianteUniversidad) {
 		this.estudianteUniversidad = estudianteUniversidad;
 	}
-	
 
 }

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JPanel;
 
-public class GraficaLineas extends JPanel{
+public class GraficaLineas extends JPanel {
 	private String titulo, ejeY;
 	private List<String> etiquetas = new ArrayList<>();
 	private List<Double> valores = new ArrayList<>();
@@ -42,7 +42,10 @@ public class GraficaLineas extends JPanel{
 			min = Math.min(min, v);
 			max = Math.max(max, v);
 		}
-		if (max == min) { max += 1; min -= 1; }
+		if (max == min) {
+			max += 1;
+			min -= 1;
+		}
 		for (int k = 0; k <= 5; k++) {
 			int y = arriba + h - (int) (h * k / 5.0);
 			g.setColor(new Color(0xDDDDDD));
@@ -61,7 +64,8 @@ public class GraficaLineas extends JPanel{
 		}
 		g.setColor(Colores.de(0));
 		g.setStroke(new BasicStroke(2f));
-		for (int i = 0; i + 1 < n; i++) g.drawLine(px[i], py[i], px[i + 1], py[i + 1]);
+		for (int i = 0; i + 1 < n; i++)
+			g.drawLine(px[i], py[i], px[i + 1], py[i + 1]);
 		g.setStroke(new BasicStroke(1f));
 		for (int i = 0; i < n; i++) {
 			g.fillOval(px[i] - 4, py[i] - 4, 8, 8);

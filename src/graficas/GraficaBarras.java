@@ -8,21 +8,21 @@ import javax.swing.JPanel;
 public class GraficaBarras extends JPanel {
 	private String titulo, ejeY;
 	private List<String> etiquetas = new ArrayList<>();
-	private List<Double>valores = new ArrayList<>();
-	
+	private List<Double> valores = new ArrayList<>();
+
 	public GraficaBarras(String titulo, String ejeY) {
 		this.titulo = titulo;
 		this.ejeY = ejeY;
 		setBackground(Color.WHITE);
 		setPreferredSize(new Dimension(520, 320));
 	}
-	
+
 	public void setDatos(List<String> etiquetas, List<Double> valores) {
 		this.etiquetas = etiquetas;
 		this.valores = valores;
 		repaint();
 	}
-	
+
 	@Override
 	protected void paintComponent(Graphics g0) {
 		super.paintComponent(g0);
@@ -38,16 +38,20 @@ public class GraficaBarras extends JPanel {
 		int izq = 60, der = 15, arriba = 40, abajo = 45;
 		int w = getWidth() - izq - der, h = getHeight() - arriba - abajo;
 		double max = 0;
-		for (double v : valores) max = Math.max(max, v);
-		if (max <= 0) max = 1;
-		if (max < 10) max = Math.ceil(max); // para valores pequenos, el eje queda en enteros
+		for (double v : valores)
+			max = Math.max(max, v);
+		if (max <= 0)
+			max = 1;
+		if (max < 10)
+			max = Math.ceil(max); // para valores pequenos, el eje queda en enteros
 		// ejes y lineas guia (5 divisiones)
 		for (int k = 0; k <= 5; k++) {
 			int y = arriba + h - (int) (h * k / 5.0);
 			g.setColor(new Color(0xDDDDDD));
 			g.drawLine(izq, y, izq + w, y);
 			g.setColor(Color.BLACK);
-			g.drawString(max < 10 ? String.format("%.1f", max * k / 5.0) : String.format("%.0f", max * k / 5.0), 5, y + 4);
+			g.drawString(max < 10 ? String.format("%.1f", max * k / 5.0) : String.format("%.0f", max * k / 5.0), 5,
+					y + 4);
 		}
 		g.drawString(ejeY, 5, arriba - 8);
 		g.drawLine(izq, arriba, izq, arriba + h);
@@ -65,5 +69,5 @@ public class GraficaBarras extends JPanel {
 			g.drawString(etiquetas.get(i), x, arriba + h + 15);
 		}
 	}
-	
+
 }

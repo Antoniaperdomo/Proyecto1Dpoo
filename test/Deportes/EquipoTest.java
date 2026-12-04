@@ -23,7 +23,7 @@ public class EquipoTest {
 		socios.add(nuevo);
 		return nuevo;
 	}
-	
+
 	private Equipo equipoConJugadores(int cuantos) {
 		Equipo grande = new Equipo("Grande", futbol, 20, new Categoria(Categoria.MAYORES),
 				new ArrayList<JugadorEquipo>(), new ArrayList<Suspension>(), true);
@@ -179,9 +179,9 @@ public class EquipoTest {
 		JugadorEquipo j = equipo.agregarJugador(a, "Portero", 1);
 		EstadisticaFutbol est = new EstadisticaFutbol(a);
 		est.setTarjetasAmarillas(1);
-		
+
 		equipo.registrarTarjetas(est, Suspension.INTERNO);
-		
+
 		assertEquals(1, j.getAmarillas(Suspension.INTERNO));
 		assertEquals(0, j.getAmarillas(Suspension.COMPETENCIA));
 	}
@@ -193,25 +193,28 @@ public class EquipoTest {
 		equipo.registrarTarjetas(est, Suspension.INTERNO);
 		assertEquals(0, equipo.getSuspensiones().size());
 	}
-	
+
 	@Test
 	public void equipoConElminimoDeJugadoresEstaCompleto() {
 		assertTrue(equipoConJugadores(7).tieneMinimoDeJugadores(Suspension.INTERNO));
 		assertTrue(equipoConJugadores(8).tieneMinimoDeJugadores(Suspension.INTERNO));
 	}
+
 	@Test
 	public void equipoPorDebajoDelMinimoEstaIncompleto() {
 		assertFalse(equipoConJugadores(6).tieneMinimoDeJugadores(Suspension.INTERNO));
 		assertFalse(equipoConJugadores(0).tieneMinimoDeJugadores(Suspension.INTERNO));
 	}
+
 	@Test
 	public void losSuspendidosNoCuentanParaElMinimoSoloEnSuAmbito() {
 		Equipo e = equipoConJugadores(7);
-		e.getSuspensiones().add(new Suspension(e.getJugadores().get(0).getParticipante(), "Tarjeta roja", Suspension.INTERNO));
+		e.getSuspensiones()
+				.add(new Suspension(e.getJugadores().get(0).getParticipante(), "Tarjeta roja", Suspension.INTERNO));
 		assertFalse(e.tieneMinimoDeJugadores(Suspension.INTERNO));
 		assertTrue(e.tieneMinimoDeJugadores(Suspension.COMPETENCIA));
 	}
-	
+
 	@Test
 	public void unExternoPuedeJugarEnUnEquipo() {
 		Externo externo = new Externo(50, "Externo", "externo", "1234", new Date(0), false);

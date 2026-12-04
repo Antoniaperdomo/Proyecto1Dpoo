@@ -23,7 +23,7 @@ import Usuario.Socio;
 import Usuario.Usuario;
 
 public class GuardadorTorneos {
-	
+
 	public static final String TORNEOS = "torneos.txt";
 	public static final String TORNEOS_INSCRIPCIONES = "torneos_inscripciones.txt";
 	public static final String TORNEOS_ENCUENTROS = "torneos_encuentros.txt";

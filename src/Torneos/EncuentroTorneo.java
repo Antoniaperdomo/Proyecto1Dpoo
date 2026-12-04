@@ -49,7 +49,9 @@ public class EncuentroTorneo {
 		return jugado;
 	}
 
-	/** Guarda el marcador una sola vez; las reglas del deporte las valida el Torneo. */
+	/**
+	 * Guarda el marcador una sola vez; las reglas del deporte las valida el Torneo.
+	 */
 	public void registrar(int marcadorLocal, int marcadorVisitante) {
 		if (jugado) {
 			throw new IllegalStateException("El resultado de este encuentro ya fue registrado");

@@ -182,7 +182,7 @@ public class AdministradorGestionTest {
 		assertSame(pendiente, resultado.get(0));
 	}
 
-	//Sugerencias (RF 36)
+	// Sugerencias (RF 36)
 
 	@Test
 	public void evaluarSugerenciaAprobadaLaMarcaComoAprobada() {
@@ -211,7 +211,7 @@ public class AdministradorGestionTest {
 		assertSame(b, pendientes.get(0));
 	}
 
-	//Socios (RF 36)
+	// Socios (RF 36)
 
 	@Test
 	public void crearSocioLoAgregaActivoYSinPuntos() {
@@ -267,7 +267,7 @@ public class AdministradorGestionTest {
 		assertEquals(1, usuarios.size());
 	}
 
-	//Equipos (RF 01-03, 36)
+	// Equipos (RF 01-03, 36)
 
 	private Equipo crearEquipoMayores(String nombre) {
 		return admin.crearEquipo(nombre, futbol, 11, new Categoria(Categoria.MAYORES), equipos);
@@ -371,11 +371,12 @@ public class AdministradorGestionTest {
 		assertEquals(1, equipos.size());
 	}
 
-	//Inventario (RF 36)
+	// Inventario (RF 36)
 
 	private int cantidad(Articulo a, Ubicacion u) {
 		for (ExistenciaArticulo e : inventario) {
-			if (e.getArticulo().getNombre().equals(a.getNombre()) && e.getUbicacion().getNombre().equals(u.getNombre())) {
+			if (e.getArticulo().getNombre().equals(a.getNombre())
+					&& e.getUbicacion().getNombre().equals(u.getNombre())) {
 				return e.getCantidadDisponible();
 			}
 		}
@@ -468,8 +469,8 @@ public class AdministradorGestionTest {
 	@Test
 	public void moverUnArticuloQueNoEstaEnElOrigenLanzaExcepcion() {
 		Articulo balon = new Articulo("Balon", 50000, "Futbol");
-		assertThrows(IllegalArgumentException.class, () -> admin.moverArticulo(balon, new Ubicacion("Bodega"),
-				new Ubicacion("Tienda"), 1, inventario));
+		assertThrows(IllegalArgumentException.class,
+				() -> admin.moverArticulo(balon, new Ubicacion("Bodega"), new Ubicacion("Tienda"), 1, inventario));
 	}
 
 	@Test

@@ -62,7 +62,6 @@ public abstract class PanelDeporteBase extends JPanel {
 			}
 		});
 	}
-	
 
 	protected void info(String mensaje) {
 		JOptionPane.showMessageDialog(this, mensaje, "Información", JOptionPane.INFORMATION_MESSAGE);
@@ -158,6 +157,7 @@ public abstract class PanelDeporteBase extends JPanel {
 					t.getEstado(), inscrito });
 		}
 	}
+
 	protected void mostrarTexto(String titulo, String texto) {
 		JTextArea area = new JTextArea(texto, 18, 60);
 		area.setEditable(false);
@@ -173,7 +173,7 @@ public abstract class PanelDeporteBase extends JPanel {
 		};
 	}
 
-	protected JPanel seccion(String titulo, JPanel... filas) {
+	protected JPanel seccion(String titulo, JPanel[] filas) {
 		JPanel p = new JPanel();
 		p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
 		for (JPanel f : filas) {
@@ -189,7 +189,7 @@ public abstract class PanelDeporteBase extends JPanel {
 		return sp;
 	}
 
-	protected JPanel columna(JPanel... secciones) {
+	protected JPanel columna(JPanel[] secciones) {
 		JPanel p = new JPanel();
 		p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
 		for (JPanel s : secciones) {
@@ -339,7 +339,7 @@ public abstract class PanelDeporteBase extends JPanel {
 		return false;
 	}
 
-	protected JPanel fila(Component... componentes) {
+	protected JPanel fila(Component[] componentes) {
 		JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		for (Component c : componentes) {
 			p.add(c);

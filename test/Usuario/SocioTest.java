@@ -12,16 +12,15 @@ import Deportes.CanchaPadel;
 import Deportes.CanchaTenis;
 import Deportes.PartidoPractica;
 
-
 public class SocioTest {
 	private static final long MILISEGUNDOS_POR_ANIO = 31557600000L;
 	private Socio socio;
-	
+
 	@BeforeEach
 	public void setUp() {
 		socio = new Socio(1, "Antonia", "antonia", "1234", new Date(0), 0, true);
 	}
-	
+
 	private ArrayList<Socio> jugadores(Socio... socios) {
 		ArrayList<Socio> lista = new ArrayList<Socio>();
 		for (Socio s : socios) {
@@ -29,7 +28,7 @@ public class SocioTest {
 		}
 		return lista;
 	}
-	
+
 	@Test
 	public void socioNuevoNoTieneEquiposInscripcionesReservasNiPartidos() {
 		assertTrue(socio.isActivo());
@@ -63,8 +62,8 @@ public class SocioTest {
 	@Test
 	public void edadSeCalculaDesdeLaFechaDeNacimiento() {
 		long ahora = System.currentTimeMillis();
-		Socio veinte = new Socio(3, "Veinte", "v20", "1234", new Date(ahora - (long) (20.5 * MILISEGUNDOS_POR_ANIO)),
-				0, true);
+		Socio veinte = new Socio(3, "Veinte", "v20", "1234", new Date(ahora - (long) (20.5 * MILISEGUNDOS_POR_ANIO)), 0,
+				true);
 		assertEquals(20, veinte.getEdad());
 	}
 
@@ -100,8 +99,8 @@ public class SocioTest {
 		Socio rival = new Socio(7, "Rival", "rival7", "1234", new Date(0), 0, true);
 		socio.inscribirse("TENIS");
 		rival.inscribirse("TENIS");
-		assertThrows(IllegalArgumentException.class, () -> socio.programarPartido(new Date(), "TENIS",
-				new CanchaPadel("Padel 1"), jugadores(socio, rival)));
+		assertThrows(IllegalArgumentException.class,
+				() -> socio.programarPartido(new Date(), "TENIS", new CanchaPadel("Padel 1"), jugadores(socio, rival)));
 	}
 
 	@Test

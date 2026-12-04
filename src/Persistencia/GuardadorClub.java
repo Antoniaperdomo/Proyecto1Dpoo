@@ -126,7 +126,8 @@ public class GuardadorClub {
 					fecha(u.getFechaNacimiento()), contratacion, puntos, activo, estudiante));
 		}
 		escribir(carpeta, PersistenciaClub.USUARIOS,
-				"tipo;id;nombre;login;password;fechaNacimiento;fechaContratacion;puntosFidelidad;activo;estudianteUniversidad", filas);
+				"tipo;id;nombre;login;password;fechaNacimiento;fechaContratacion;puntosFidelidad;activo;estudianteUniversidad",
+				filas);
 	}
 
 	// Tienda: ubicaciones, productos, existencias

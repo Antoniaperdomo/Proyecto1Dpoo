@@ -56,6 +56,7 @@ public class DerporteIndividualTest {
 		Tenis b = new Tenis(DeporteIndividual.AVANZADO);
 		assertTrue(a.puedeJugarCon(b));
 	}
+
 	@Test
 	public void esNivelValidoAceptaSoloLosTresNiveles() {
 		assertTrue(DeporteIndividual.esNivelValido(DeporteIndividual.PRINCIPIANTE));

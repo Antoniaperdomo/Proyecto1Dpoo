@@ -31,7 +31,10 @@ public class RankingTorneo {
 		return total;
 	}
 
-	/** True si el equipo esta entre los {@code n} de mayor puntaje de su deporte y categoria. */
+	/**
+	 * True si el equipo esta entre los {@code n} de mayor puntaje de su deporte y
+	 * categoria.
+	 */
 	public static boolean equipoEntreLosMejores(final Equipo equipo, ArrayList<Equipo> todos,
 			final ArrayList<Partido> partidos, int n) {
 		ArrayList<Equipo> rivales = new ArrayList<Equipo>();
@@ -52,8 +55,8 @@ public class RankingTorneo {
 	}
 
 	/**
-	 * True si el participante es un socio activo entre los {@code n} mejores ELO
-	 * de su disciplina y nivel. Los externos y los empleados no tienen ranking.
+	 * True si el participante es un socio activo entre los {@code n} mejores ELO de
+	 * su disciplina y nivel. Los externos y los empleados no tienen ranking.
 	 */
 	public static boolean estaEntreLosMejores(Participante participante, String disciplina, String nivel, int n,
 			ArrayList<Socio> todosLosSocios) {
@@ -83,6 +86,5 @@ public class RankingTorneo {
 		}
 		return posicion >= 0 && posicion < n;
 	}
-	
 
 }

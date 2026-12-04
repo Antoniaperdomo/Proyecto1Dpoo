@@ -11,7 +11,10 @@ import Usuario.Socio;
 // HU25 Socio: cupo preferencial por ranking (20% de los cupos, redondeado hacia arriba).
 public class Historia25CupoPreferencialTest {
 
-	/** 5 cupos = 4 regulares + 1 preferencial; se llenan los regulares con ELO 1200..1203. */
+	/**
+	 * 5 cupos = 4 regulares + 1 preferencial; se llenan los regulares con ELO
+	 * 1200..1203.
+	 */
 	private ArrayList<Socio> llenarRegulares(Torneo t) {
 		ArrayList<Socio> socios = new ArrayList<Socio>();
 		for (int id = 1; id <= 4; id++) {
@@ -100,8 +103,8 @@ public class Historia25CupoPreferencialTest {
 		ganoB.setJugado(true);
 		partidos.add(ganoB);
 		t.inscribirEquipo(a, Fixture.integrante(a, 0), club, partidos, Fixture.ANTES_DEL_LIMITE);
-		IllegalStateException e = assertThrows(IllegalStateException.class, () -> t.inscribirEquipo(c,
-				Fixture.integrante(c, 0), club, partidos, Fixture.ANTES_DEL_LIMITE));
+		IllegalStateException e = assertThrows(IllegalStateException.class,
+				() -> t.inscribirEquipo(c, Fixture.integrante(c, 0), club, partidos, Fixture.ANTES_DEL_LIMITE));
 		assertTrue(e.getMessage().contains("reservados"));
 	}
 
@@ -115,8 +118,9 @@ public class Historia25CupoPreferencialTest {
 		assertEquals(InscripcionTorneo.REGULAR, i.getTipoCupo());
 		Socio otro = Fixture.socioEnDisciplina(11, "TENIS", 1200);
 		socios.add(otro);
-		assertThrows(IllegalStateException.class,
-				() -> Fixture.inscribir(t, otro, socios, Fixture.DESPUES_DEL_LIMITE)); // ya esta lleno
+		assertThrows(IllegalStateException.class, () -> Fixture.inscribir(t, otro, socios, Fixture.DESPUES_DEL_LIMITE)); // ya
+																															// esta
+																															// lleno
 	}
 
 	@Test

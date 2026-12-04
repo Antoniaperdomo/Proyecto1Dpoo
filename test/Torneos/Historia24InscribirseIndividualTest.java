@@ -49,8 +49,8 @@ public class Historia24InscribirseIndividualTest {
 		Socio principiante = Fixture.socioEnDisciplina(2, "TENIS", 1000);
 		assertThrows(IllegalStateException.class, () -> t.inscribirParticipante(a, principiante, null,
 				Fixture.lista(a, principiante), sinTurnos, Fixture.ANTES_DEL_LIMITE));
-		assertThrows(IllegalArgumentException.class, () -> t.inscribirParticipante(a, a, null, Fixture.lista(a),
-				sinTurnos, Fixture.ANTES_DEL_LIMITE));
+		assertThrows(IllegalArgumentException.class,
+				() -> t.inscribirParticipante(a, a, null, Fixture.lista(a), sinTurnos, Fixture.ANTES_DEL_LIMITE));
 	}
 
 	@Test
@@ -58,8 +58,8 @@ public class Historia24InscribirseIndividualTest {
 		Torneo t = Fixture.recreativoTenis(8, Torneo.SENCILLOS);
 		Socio a = intermedio(1);
 		Socio b = intermedio(2);
-		assertThrows(IllegalArgumentException.class, () -> t.inscribirParticipante(a, b, null, Fixture.lista(a, b),
-				sinTurnos, Fixture.ANTES_DEL_LIMITE));
+		assertThrows(IllegalArgumentException.class,
+				() -> t.inscribirParticipante(a, b, null, Fixture.lista(a, b), sinTurnos, Fixture.ANTES_DEL_LIMITE));
 	}
 
 	@Test

@@ -13,7 +13,8 @@ public class PanelEmpleadoTurno extends JPanel {
 	private final DatosClub datos;
 	private final Empleado emp;
 	private final DefaultTableModel tTurnos = new DefaultTableModel(new String[] { "Día", "Inicio", "Fin" }, 0);
-	private final DefaultTableModel tSolic = new DefaultTableModel(new String[] { "Turno actual", "Propuesto", "Estado" }, 0);
+	private final DefaultTableModel tSolic = new DefaultTableModel(
+			new String[] { "Turno actual", "Propuesto", "Estado" }, 0);
 	private final DefaultTableModel tSug = new DefaultTableModel(new String[] { "Producto", "Categoría", "Estado" }, 0);
 	private final ArrayList<Turno> mios = new ArrayList<>();
 	private final JTable jTurnos = new JTable(tTurnos);
@@ -37,11 +38,14 @@ public class PanelEmpleadoTurno extends JPanel {
 		a.setBorder(BorderFactory.createTitledBorder("Mis turnos"));
 		a.add(new JScrollPane(jTurnos), BorderLayout.CENTER);
 		JPanel cambio = new JPanel(new FlowLayout());
-		cambio.add(dia); cambio.add(inicio); cambio.add(fin);
+		cambio.add(dia);
+		cambio.add(inicio);
+		cambio.add(fin);
 		JButton solicitar = new JButton("Solicitar cambio del turno seleccionado");
 		solicitar.addActionListener(e -> solicitar());
 		JPanel sur = new JPanel(new GridLayout(2, 1));
-		sur.add(cambio); sur.add(solicitar);
+		sur.add(cambio);
+		sur.add(solicitar);
 		a.add(sur, BorderLayout.SOUTH);
 		JPanel b = new JPanel(new BorderLayout());
 		b.setBorder(BorderFactory.createTitledBorder("Mis solicitudes de cambio"));
@@ -56,7 +60,9 @@ public class PanelEmpleadoTurno extends JPanel {
 		sug.addActionListener(e -> sugerir());
 		f.add(sug);
 		c.add(f, BorderLayout.SOUTH);
-		centro.add(a); centro.add(b); centro.add(c);
+		centro.add(a);
+		centro.add(b);
+		centro.add(c);
 		add(centro, BorderLayout.CENTER);
 		add(new JLabel("Producto / categoría (ej. Ropa, Equipo, Bebida, Snack)"), BorderLayout.SOUTH);
 		refrescar();
@@ -64,20 +70,27 @@ public class PanelEmpleadoTurno extends JPanel {
 
 	private boolean pendiente(Turno t) {
 		for (SolicitudCambioTurno s : datos.getSolicitudes())
-			if (s.getTurnoActual() == t && s.getEstado().equals(SolicitudCambioTurno.PENDIENTE)) return true;
+			if (s.getTurnoActual() == t && s.getEstado().equals(SolicitudCambioTurno.PENDIENTE))
+				return true;
 		return false;
 	}
 
 	private void refrescar() {
 		mios.clear();
-		tTurnos.setRowCount(0); tSolic.setRowCount(0); tSug.setRowCount(0);
-		for (Turno t : datos.getTurnos()) if (t.getEmpleado().getId() == emp.getId()) mios.add(t);
+		tTurnos.setRowCount(0);
+		tSolic.setRowCount(0);
+		tSug.setRowCount(0);
+		for (Turno t : datos.getTurnos())
+			if (t.getEmpleado().getId() == emp.getId())
+				mios.add(t);
 		final java.util.List<String> dias = Arrays.asList(Util.DIAS);
 		mios.sort((x, y) -> dias.indexOf(x.getDiaSemana()) - dias.indexOf(y.getDiaSemana()));
-		for (Turno t : mios) tTurnos.addRow(new Object[] { t.getDiaSemana(), t.getHoraInicio() + ":00", t.getHoraFin() + ":00" });
+		for (Turno t : mios)
+			tTurnos.addRow(new Object[] { t.getDiaSemana(), t.getHoraInicio() + ":00", t.getHoraFin() + ":00" });
 		for (SolicitudCambioTurno s : datos.getSolicitudes())
 			if (s.getEmpleado().getId() == emp.getId())
-				tSolic.addRow(new Object[] { Util.horario(s.getTurnoActual()), Util.horario(s.getTurnoPropuesto()), s.getEstado() });
+				tSolic.addRow(new Object[] { Util.horario(s.getTurnoActual()), Util.horario(s.getTurnoPropuesto()),
+						s.getEstado() });
 		for (SugerenciaProducto s : datos.getSugerencias())
 			if (s.getEmpleado().getId() == emp.getId())
 				tSug.addRow(new Object[] { s.getNombre(), s.getCategoria(), s.getEstado() });
@@ -85,11 +98,18 @@ public class PanelEmpleadoTurno extends JPanel {
 
 	private void solicitar() {
 		int i = jTurnos.getSelectedRow();
-		if (i < 0) { Util.error(this, "Seleccione uno de sus turnos."); return; }
+		if (i < 0) {
+			Util.error(this, "Seleccione uno de sus turnos.");
+			return;
+		}
 		Turno actual = mios.get(i);
-		if (pendiente(actual)) { Util.error(this, "Ya hay una solicitud pendiente para ese turno."); return; }
+		if (pendiente(actual)) {
+			Util.error(this, "Ya hay una solicitud pendiente para ese turno.");
+			return;
+		}
 		try {
-			Turno propuesto = new Turno(emp, (String) dia.getSelectedItem(), (Integer) inicio.getValue(), (Integer) fin.getValue());
+			Turno propuesto = new Turno(emp, (String) dia.getSelectedItem(), (Integer) inicio.getValue(),
+					(Integer) fin.getValue());
 			emp.solicitarCambioTurno(actual, propuesto, datos.getSolicitudes());
 			Util.info(this, "Solicitud enviada. Un administrador la revisará.");
 			refrescar();
@@ -100,9 +120,13 @@ public class PanelEmpleadoTurno extends JPanel {
 
 	private void sugerir() {
 		String n = nombreProd.getText().trim(), c = categoria.getText().trim();
-		if (n.isEmpty() || c.isEmpty()) { Util.error(this, "Escriba el nombre y la categoría."); return; }
+		if (n.isEmpty() || c.isEmpty()) {
+			Util.error(this, "Escriba el nombre y la categoría.");
+			return;
+		}
 		emp.sugerirProducto(n, c, datos.getSugerencias());
-		nombreProd.setText(""); categoria.setText("");
+		nombreProd.setText("");
+		categoria.setText("");
 		Util.info(this, "Sugerencia enviada. Un administrador la evaluará.");
 		refrescar();
 	}

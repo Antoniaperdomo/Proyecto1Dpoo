@@ -43,24 +43,32 @@ public class PanelAdminTurnos extends JPanel {
 		JPanel asig = new JPanel(new GridLayout(0, 2, 4, 4));
 		asig.setBorder(BorderFactory.createTitledBorder("Asignar turno"));
 		for (Usuario u : datos.getUsuarios()) {
-			if (u instanceof Empleado) comboEmpleado.addItem((Empleado) u);
+			if (u instanceof Empleado)
+				comboEmpleado.addItem((Empleado) u);
 		}
 		comboEmpleado.setRenderer(new DefaultListCellRenderer() {
 			@Override
 			public Component getListCellRendererComponent(JList<?> l, Object v, int i, boolean s, boolean f) {
 				super.getListCellRendererComponent(l, v, i, s, f);
-				if (v instanceof Empleado) setText(((Empleado) v).getNombre() + " (" + Util.cargo((Empleado) v) + ")");
+				if (v instanceof Empleado)
+					setText(((Empleado) v).getNombre() + " (" + Util.cargo((Empleado) v) + ")");
 				return this;
 			}
 		});
-		asig.add(new JLabel("Empleado:")); asig.add(comboEmpleado);
-		asig.add(new JLabel("Día:")); asig.add(comboDia);
-		asig.add(new JLabel("Hora inicio:")); asig.add(inicio);
-		asig.add(new JLabel("Hora fin:")); asig.add(fin);
+		asig.add(new JLabel("Empleado:"));
+		asig.add(comboEmpleado);
+		asig.add(new JLabel("Día:"));
+		asig.add(comboDia);
+		asig.add(new JLabel("Hora inicio:"));
+		asig.add(inicio);
+		asig.add(new JLabel("Hora fin:"));
+		asig.add(fin);
 		JButton asignar = new JButton("Asignar");
 		asignar.addActionListener(e -> asignar());
-		asig.add(new JLabel()); asig.add(asignar);
-		abajo.add(sol); abajo.add(asig);
+		asig.add(new JLabel());
+		asig.add(asignar);
+		abajo.add(sol);
+		abajo.add(asig);
 		abajo.setPreferredSize(new Dimension(100, 220));
 		add(abajo, BorderLayout.SOUTH);
 		refrescar();
@@ -69,15 +77,15 @@ public class PanelAdminTurnos extends JPanel {
 	private void refrescar() {
 		tablaTurnos.setRowCount(0);
 		for (Turno t : datos.getTurnos()) {
-			tablaTurnos.addRow(new Object[] { t.getEmpleado().getNombre(), Util.cargo(t.getEmpleado()), t.getDiaSemana(),
-					t.getHoraInicio() + ":00", t.getHoraFin() + ":00" });
+			tablaTurnos.addRow(new Object[] { t.getEmpleado().getNombre(), Util.cargo(t.getEmpleado()),
+					t.getDiaSemana(), t.getHoraInicio() + ":00", t.getHoraFin() + ":00" });
 		}
 		modeloSolicitudes.clear();
 		pendientes.clear();
 		pendientes.addAll(admin.getSolicitudesPendientes(datos.getSolicitudes()));
 		for (SolicitudCambioTurno s : pendientes) {
-			modeloSolicitudes.addElement(s.getEmpleado().getNombre() + ": " + Util.horario(s.getTurnoActual()) + "  ->  "
-					+ Util.horario(s.getTurnoPropuesto()));
+			modeloSolicitudes.addElement(s.getEmpleado().getNombre() + ": " + Util.horario(s.getTurnoActual())
+					+ "  ->  " + Util.horario(s.getTurnoPropuesto()));
 		}
 	}
 

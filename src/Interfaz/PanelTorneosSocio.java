@@ -1,6 +1,7 @@
 package Interfaz;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -199,8 +200,8 @@ public class PanelTorneosSocio extends PanelDeporteBase {
 		comboEstado.addActionListener(e -> refrescar());
 		comboTipo.addActionListener(e -> refrescar());
 		comboDeporte.addActionListener(e -> refrescar());
-		add(seccion("Consultar torneos", fila(new JLabel("Estado:"), comboEstado, new JLabel("Tipo:"), comboTipo,
-				new JLabel("Deporte:"), comboDeporte)), BorderLayout.NORTH);
+		add(seccion("Consultar torneos", new JPanel[] { fila(new Component[] { new JLabel("Estado:"), comboEstado,
+				new JLabel("Tipo:"), comboTipo, new JLabel("Deporte:"), comboDeporte }) }), BorderLayout.NORTH);
 
 		add(tablaConTitulo("Torneos (seleccione uno y use los botones de abajo)", tabla), BorderLayout.CENTER);
 
@@ -213,10 +214,12 @@ public class PanelTorneosSocio extends PanelDeporteBase {
 		JButton botonSalir = new JButton("Salirme");
 		botonSalir.addActionListener(e -> salirme());
 		areaBonos.setEditable(false);
-		JPanel abajo = columna(
+		JPanel abajo = columna(new JPanel[] {
 				seccion("Acciones sobre el torneo seleccionado",
-						fila(botonHistorial, botonEquipo, botonInscribirme, botonSalir)),
-				seccion("Mis bonos de descuento", fila(new JScrollPane(areaBonos))));
+						new JPanel[] {
+								fila(new Component[] { botonHistorial, botonEquipo, botonInscribirme, botonSalir }) }),
+				seccion("Mis bonos de descuento",
+						new JPanel[] { fila(new Component[] { new JScrollPane(areaBonos) }) }) });
 		add(abajo, BorderLayout.SOUTH);
 
 		refrescar();

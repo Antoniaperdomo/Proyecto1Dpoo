@@ -46,8 +46,8 @@ public class TorneoCompetitivo extends Torneo {
 
 	/**
 	 * HU18 y HU27: el premio es el total recaudado repartido en partes iguales
-	 * entre los integrantes. Si el ganador incluye un empleado, pasa al
-	 * siguiente clasificado sin empleados.
+	 * entre los integrantes. Si el ganador incluye un empleado, pasa al siguiente
+	 * clasificado sin empleados.
 	 */
 	@Override
 	protected void entregarPremios(ArrayList<InscripcionTorneo> clasificacion) {

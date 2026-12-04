@@ -101,8 +101,8 @@ public abstract class Venta {
 	}
 
 	/**
-	 * HU28: usa un bono de torneo como descuento. No es acumulable con el codigo
-	 * de empleado ni con puntos. El bono queda como porcentaje de descuento de la
+	 * HU28: usa un bono de torneo como descuento. No es acumulable con el codigo de
+	 * empleado ni con puntos. El bono queda como porcentaje de descuento de la
 	 * venta y solo se marca usado al confirmar.
 	 */
 	public void aplicarBono(BonoDescuento bono) {

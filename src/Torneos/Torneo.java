@@ -23,8 +23,7 @@ import Usuario.Participante;
 import Usuario.Socio;
 
 public abstract class Torneo {
-	
-	
+
 	public static final String ABIERTO = "ABIERTO";
 	public static final String EN_CURSO = "EN_CURSO";
 	public static final String FINALIZADO = "FINALIZADO";
@@ -32,7 +31,10 @@ public abstract class Torneo {
 	public static final String SENCILLOS = "SENCILLOS";
 	public static final String DOBLES = "DOBLES";
 
-	/** Porcentaje de cupos reservado a los mejores del ranking (se redondea hacia arriba). */
+	/**
+	 * Porcentaje de cupos reservado a los mejores del ranking (se redondea hacia
+	 * arriba).
+	 */
 	public static final int PORCENTAJE_PREFERENCIAL = 20;
 
 	private static final String[] DIAS = { "DOMINGO", "LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES", "SABADO" };
@@ -171,10 +173,14 @@ public abstract class Torneo {
 	/** Lo que cobra el torneo a una inscripcion (los empleados juegan gratis). */
 	protected abstract double tarifaPara(boolean exentoDeTarifa);
 
-	/** Entrega los premios a partir de la clasificacion final (primero = ganador). */
+	/**
+	 * Entrega los premios a partir de la clasificacion final (primero = ganador).
+	 */
 	protected abstract void entregarPremios(ArrayList<InscripcionTorneo> clasificacion);
 
-	/** Aviso al salirse del torneo (HU26): en competitivos el reembolso es externo. */
+	/**
+	 * Aviso al salirse del torneo (HU26): en competitivos el reembolso es externo.
+	 */
 	public String mensajeRetiro(InscripcionTorneo inscripcion) {
 		return "Inscripcion retirada.";
 	}
@@ -209,9 +215,9 @@ public abstract class Torneo {
 	}
 
 	/**
-	 * Decide que cupo recibe una inscripcion nueva (HU23, HU24, HU25).
-	 * Antes de la fecha limite los preferenciales solo son para los mejores del
-	 * ranking; despues se liberan y pasan a ser regulares.
+	 * Decide que cupo recibe una inscripcion nueva (HU23, HU24, HU25). Antes de la
+	 * fecha limite los preferenciales solo son para los mejores del ranking;
+	 * despues se liberan y pasan a ser regulares.
 	 */
 	private String asignarTipoCupo(boolean entreLosMejores, Date ahora) {
 		if (inscripciones.size() >= cupos) {
@@ -231,7 +237,9 @@ public abstract class Torneo {
 
 	// ---------------------------------------------------------- inscripcion
 
-	/** HU23 y HU25 (conjunto): un socio integrante inscribe a su equipo completo. */
+	/**
+	 * HU23 y HU25 (conjunto): un socio integrante inscribe a su equipo completo.
+	 */
 	public InscripcionTorneo inscribirEquipo(Equipo equipo, Socio solicitante, ArrayList<Equipo> equiposDelClub,
 			ArrayList<Partido> partidosJugados, Date ahora) {
 		validarAbierto();
@@ -244,8 +252,7 @@ public abstract class Torneo {
 		if (!equipo.isActivo()) {
 			throw new IllegalStateException("El equipo esta dado de baja");
 		}
-		if (!equipo.getDeporte().getNombre().equals(deporte.getNombre())
-				|| !equipo.getCategoria().esIgual(categoria)) {
+		if (!equipo.getDeporte().getNombre().equals(deporte.getNombre()) || !equipo.getCategoria().esIgual(categoria)) {
 			throw new IllegalArgumentException(
 					"El torneo es de " + deporte.getNombre() + " categoria " + categoria.getNombre());
 		}
@@ -258,8 +265,8 @@ public abstract class Torneo {
 		int minimo = ((DeporteConjunto) deporte).getMinJugadores();
 		int habilitados = equipo.contarHabilitados(Suspension.INTERNO);
 		if (habilitados < minimo) {
-			throw new IllegalStateException("Al equipo le faltan " + (minimo - habilitados)
-					+ " jugadores habilitados (minimo " + minimo + ")");
+			throw new IllegalStateException(
+					"Al equipo le faltan " + (minimo - habilitados) + " jugadores habilitados (minimo " + minimo + ")");
 		}
 		boolean entreLosMejores = RankingTorneo.equipoEntreLosMejores(equipo, equiposDelClub, partidosJugados,
 				getCuposPreferenciales());
@@ -273,7 +280,8 @@ public abstract class Torneo {
 	 * HU21, HU24, HU25 y HU27 (individual): inscribe a un socio, un externo o un
 	 * empleado; en dobles se indica el companero y ambos ocupan un solo cupo.
 	 *
-	 * @param nivelDeclarado solo lo usan los externos (los socios lo derivan de su ELO)
+	 * @param nivelDeclarado solo lo usan los externos (los socios lo derivan de su
+	 *                       ELO)
 	 * @param turnos         turnos del club, para el cruce de los empleados
 	 */
 	public InscripcionTorneo inscribirParticipante(Participante principal, Participante companero,
@@ -319,7 +327,9 @@ public abstract class Torneo {
 		return inscripcion;
 	}
 
-	/** Requisitos de cada tipo de participante para jugar este torneo individual. */
+	/**
+	 * Requisitos de cada tipo de participante para jugar este torneo individual.
+	 */
 	private void validarElegibilidad(Participante p, String nivelDeclarado, ArrayList<Turno> turnos) {
 		if (p instanceof Socio) {
 			Socio socio = (Socio) p;
@@ -328,8 +338,7 @@ public abstract class Torneo {
 			}
 			InscripcionIndividual insc = socio.buscarInscripcion(deporte.getNombre());
 			if (insc == null) {
-				throw new IllegalStateException(
-						"Primero debe inscribirse en la academia de " + deporte.getNombre());
+				throw new IllegalStateException("Primero debe inscribirse en la academia de " + deporte.getNombre());
 			}
 			if (!nivel.equals(insc.getDeporte().getNivel())) {
 				throw new IllegalStateException("El torneo es de nivel " + nivel);
@@ -413,8 +422,7 @@ public abstract class Torneo {
 			throw new IllegalStateException("El torneo no esta abierto, esta " + estado);
 		}
 		if (inscripciones.size() < 2) {
-			throw new IllegalStateException(
-					"Se necesitan al menos 2 inscripciones y hay " + inscripciones.size());
+			throw new IllegalStateException("Se necesitan al menos 2 inscripciones y hay " + inscripciones.size());
 		}
 		estado = EN_CURSO;
 		if (esIndividual()) {
@@ -438,12 +446,15 @@ public abstract class Torneo {
 			i = 1;
 		}
 		for (; i + 1 < participantes.size(); i += 2) {
-			encuentros.add(new EncuentroTorneo(rondaActual, participantes.get(i), participantes.get(i + 1),
-					fechaInicio));
+			encuentros
+					.add(new EncuentroTorneo(rondaActual, participantes.get(i), participantes.get(i + 1), fechaInicio));
 		}
 	}
 
-	/** HU19: registra un marcador y actualiza posiciones (conjunto) o cuadro (individual). */
+	/**
+	 * HU19: registra un marcador y actualiza posiciones (conjunto) o cuadro
+	 * (individual).
+	 */
 	public void registrarResultado(EncuentroTorneo encuentro, int marcadorLocal, int marcadorVisitante) {
 		if (!EN_CURSO.equals(estado)) {
 			throw new IllegalStateException("El torneo no esta en curso");
@@ -469,7 +480,9 @@ public abstract class Torneo {
 		}
 	}
 
-	/** Solo el futbol admite empates; baloncesto, voleibol y las individuales no. */
+	/**
+	 * Solo el futbol admite empates; baloncesto, voleibol y las individuales no.
+	 */
 	private boolean admiteEmpates() {
 		return deporte instanceof Futbol;
 	}
@@ -559,8 +572,8 @@ public abstract class Torneo {
 
 	/**
 	 * Clasificacion del torneo, de mejor a peor. En conjunto: puntos de liga y
-	 * luego diferencia de marcador; en individual: el campeon, luego quien
-	 * llego mas lejos en el cuadro.
+	 * luego diferencia de marcador; en individual: el campeon, luego quien llego
+	 * mas lejos en el cuadro.
 	 */
 	public ArrayList<InscripcionTorneo> clasificacion() {
 		final ArrayList<InscripcionTorneo> orden = new ArrayList<InscripcionTorneo>(inscripciones);
@@ -595,7 +608,10 @@ public abstract class Torneo {
 		return DIAS[c.get(Calendar.DAY_OF_WEEK) - 1];
 	}
 
-	/** Historial detallado (HU17 y HU22): participantes, encuentros, posiciones y premios. */
+	/**
+	 * Historial detallado (HU17 y HU22): participantes, encuentros, posiciones y
+	 * premios.
+	 */
 	public String getHistorial() {
 		StringBuilder sb = new StringBuilder();
 		sb.append("Torneo ").append(id).append(": ").append(nombre).append(" [").append(estado).append("]\n");
@@ -627,27 +643,29 @@ public abstract class Torneo {
 		}
 		return sb.toString();
 	}
-	
+
 	// ------------------------------------------------------------ persistencia
 
-		public int getRondaActual() {
-			return rondaActual;
-		}
+	public int getRondaActual() {
+		return rondaActual;
+	}
 
-		public ArrayList<InscripcionTorneo> getAvanzan() {
-			return avanzan;
-		}
+	public ArrayList<InscripcionTorneo> getAvanzan() {
+		return avanzan;
+	}
 
-		/** Persistencia: restaura el estado guardado sin ejecutar las reglas de negocio. */
-		public void restaurar(String estado, int rondaActual, ArrayList<InscripcionTorneo> avanzan,
-				ArrayList<String> premios) {
-			if (!ABIERTO.equals(estado) && !EN_CURSO.equals(estado) && !FINALIZADO.equals(estado)) {
-				throw new IllegalArgumentException("Estado de torneo desconocido: " + estado);
-			}
-			this.estado = estado;
-			this.rondaActual = rondaActual;
-			this.avanzan = avanzan;
-			this.premiosEntregados = premios;
+	/**
+	 * Persistencia: restaura el estado guardado sin ejecutar las reglas de negocio.
+	 */
+	public void restaurar(String estado, int rondaActual, ArrayList<InscripcionTorneo> avanzan,
+			ArrayList<String> premios) {
+		if (!ABIERTO.equals(estado) && !EN_CURSO.equals(estado) && !FINALIZADO.equals(estado)) {
+			throw new IllegalArgumentException("Estado de torneo desconocido: " + estado);
 		}
+		this.estado = estado;
+		this.rondaActual = rondaActual;
+		this.avanzan = avanzan;
+		this.premiosEntregados = premios;
+	}
 
 }

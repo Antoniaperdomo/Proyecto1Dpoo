@@ -90,9 +90,9 @@ public class Historia19RegistrarResultadoTest {
 	@Test
 	public void torneoNoEnCursoSeRechaza() {
 		Torneo abierto = Fixture.recreativoFutbol(8);
-		EncuentroTorneo suelto = new EncuentroTorneo(1, new InscripcionTorneo(Fixture.equipoFutbol("A", 7, 100),
-				InscripcionTorneo.REGULAR, 0), new InscripcionTorneo(Fixture.equipoFutbol("B", 7, 200),
-						InscripcionTorneo.REGULAR, 0), Fixture.INICIO);
+		EncuentroTorneo suelto = new EncuentroTorneo(1,
+				new InscripcionTorneo(Fixture.equipoFutbol("A", 7, 100), InscripcionTorneo.REGULAR, 0),
+				new InscripcionTorneo(Fixture.equipoFutbol("B", 7, 200), InscripcionTorneo.REGULAR, 0), Fixture.INICIO);
 		assertThrows(IllegalStateException.class, () -> abierto.registrarResultado(suelto, 1, 0));
 	}
 

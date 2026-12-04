@@ -10,9 +10,8 @@ import Usuario.Entrenador;
 import Usuario.Socio;
 import Usuario.Usuario;
 
-
 public class VentaTest {
-	
+
 	private Socio socio;
 	private Articulo camiseta;
 	private Articulo balon;
@@ -40,7 +39,6 @@ public class VentaTest {
 		balon = new Articulo("Balon", 80000, "Equipo");
 		fecha = new Date(1000);
 	}
-
 
 	@Test
 	public void ventaNuevaNoEstaConfirmada() {
@@ -77,7 +75,6 @@ public class VentaTest {
 		assertEquals(2, v.getItems().size());
 	}
 
-
 	@Test
 	public void agregarItemNuloExcepcion() {
 		VentaTienda v = new VentaTienda(fecha, socio, null, 0);
@@ -90,7 +87,6 @@ public class VentaTest {
 		assertThrows(IllegalArgumentException.class,
 				() -> v.agregarItem(new ItemVenta(new Bebida("Cafe", 4000, Bebida.CALIENTE), 1)));
 	}
-
 
 	@Test
 	public void descuentoFueraDeRangoExcepcion() {
@@ -116,7 +112,6 @@ public class VentaTest {
 		VentaTienda v = new VentaTienda(fecha, socio, items(new ItemVenta(camiseta, 1)), 100);
 		assertEquals(0, v.calcularTotal(), 0.0001);
 	}
-
 
 	@Test
 	public void redimirPuntosNegativosExcepcion() {
@@ -153,7 +148,6 @@ public class VentaTest {
 		assertEquals(59500, v.calcularTotal(), 0.0001);
 		assertEquals(1190, v.calcularPuntos());
 	}
-
 
 	@Test
 	public void confirmarActualizaLosPuntosDelComprador() {
@@ -205,7 +199,6 @@ public class VentaTest {
 		assertThrows(IllegalArgumentException.class, () -> v.restaurarConfirmada(-1));
 		assertFalse(v.isConfirmada());
 	}
-
 
 	@Test
 	public void rubrosEnOrdenYConSusValores() {

@@ -210,6 +210,7 @@ public class PartidoInternoTest {
 		assertEquals(2, partido.getPuntajeDestacado(goleador));
 		assertEquals(0, partido.getPuntajeDestacado(jugador(e2, 0)));
 	}
+
 	@Test
 	public void unEquipoNoPuedeJugarContraSiMismo() {
 		assertThrows(IllegalArgumentException.class, () -> new PartidoInterno(new Date(), futbol, e1, e1));

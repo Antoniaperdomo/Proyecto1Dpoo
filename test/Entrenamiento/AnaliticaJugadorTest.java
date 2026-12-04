@@ -74,7 +74,6 @@ public class AnaliticaJugadorTest {
 		hasta = dia(20);
 	}
 
-
 	@Test
 	public void socioNuloExcepcion() {
 		assertThrows(IllegalArgumentException.class, () -> new AnaliticaJugador(null, desde, hasta));
@@ -109,7 +108,6 @@ public class AnaliticaJugadorTest {
 				() -> assertEquals(0, an.calcularPromedioEvaluaciones(), 0.0001),
 				() -> assertEquals(0, an.calcularPuntajePromedioConjunto(), 0.0001));
 	}
-
 
 	@Test
 	public void sesionesCuentanAsistenciasFaltasYTardes() {
@@ -246,7 +244,6 @@ public class AnaliticaJugadorTest {
 		assertEquals(4.5, an.calcularPromedioEvaluaciones(), 0.0001);
 	}
 
-
 	@Test
 	public void partidosJugadosSumanPartidosYPuntaje() {
 		ArrayList<Partido> partidos = new ArrayList<Partido>();
@@ -284,7 +281,6 @@ public class AnaliticaJugadorTest {
 
 		assertEquals(0, an.getPartidosConjunto());
 	}
-
 
 	@Test
 	public void partidoPracticaFinalizadoSumaSets() {
@@ -328,7 +324,6 @@ public class AnaliticaJugadorTest {
 		assertEquals(1, an.getPartidosPractica());
 		assertEquals(0, an.getSetsGanados());
 	}
-
 
 	@Test
 	public void calcularProcesaLasTresFuentes() {

@@ -17,7 +17,7 @@ public class EntrenadorTest {
 	private CanchaTenis cancha;
 	private Socio principiante;
 	private Socio avanzado;
-	
+
 	@BeforeEach
 	public void setUp() {
 		entrenador = new Entrenador(1, "Coach", "coach", "1234", new Date(0), new Date(0));
@@ -87,6 +87,5 @@ public class EntrenadorTest {
 		assertEquals(1, p.getId());
 		assertEquals("Coach", p.getNombre());
 	}
-	
 
 }

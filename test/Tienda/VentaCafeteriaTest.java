@@ -8,7 +8,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import Usuario.Socio;
 
-
 public class VentaCafeteriaTest {
 	private Socio socio;
 	private Bebida cafe;

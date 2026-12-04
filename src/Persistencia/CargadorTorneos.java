@@ -31,7 +31,7 @@ import Usuario.Socio;
 import Usuario.Usuario;
 
 public class CargadorTorneos {
-	
+
 	private interface ProcesadorFila {
 		void procesar(Fila f) throws IOException;
 	}

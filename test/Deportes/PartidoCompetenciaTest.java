@@ -100,7 +100,7 @@ public class PartidoCompetenciaTest {
 
 		assertThrows(IllegalStateException.class, () -> partido.validar());
 	}
-	
+
 	@Test
 	public void victoriaSuma3PuntosEnLaTabla() {
 		TorneoCerros torneo = crearTorneo(futbol, Categoria.MAYORES);

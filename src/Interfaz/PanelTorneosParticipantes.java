@@ -1,5 +1,7 @@
 package Interfaz;
+
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -16,26 +18,27 @@ import Torneos.Torneo;
 import Usuario.Participante;
 import Usuario.Socio;
 
-public class PanelTorneosParticipantes extends PanelDeporteBase{
+public class PanelTorneosParticipantes extends PanelDeporteBase {
 	private static final String[] ESTADOS = { Torneo.ABIERTO, TODOS, Torneo.EN_CURSO, Torneo.FINALIZADO };
 	private final Participante yo;
 	private final JComboBox<String> comboEstado = new JComboBox<String>(ESTADOS);
 	private final DefaultTableModel modelo = modeloTabla(COLUMNAS_TORNEOS);
 	private final JTable tabla = new JTable(modelo);
 	private ArrayList<Torneo> mostrados = new ArrayList<Torneo>();
-	
+
 	public PanelTorneosParticipantes(DatosClub datos, Participante yo, boolean puedeInscribirse) {
 		super(datos);
 		this.yo = yo;
 		setLayout(new BorderLayout());
 
 		comboEstado.addActionListener(e -> refrescar());
-		add(seccion("Torneos individuales", fila(new JLabel("Estado:"), comboEstado)), BorderLayout.NORTH);
+		add(seccion("Torneos individuales",
+				new JPanel[] { fila(new Component[] { new JLabel("Estado:"), comboEstado }) }), BorderLayout.NORTH);
 		add(tablaConTitulo("Torneos (seleccione uno)", tabla), BorderLayout.CENTER);
 
 		JButton botonHistorial = new JButton("Ver historial");
 		botonHistorial.addActionListener(e -> verHistorial());
-		JPanel botones = fila(botonHistorial);
+		JPanel botones = fila(new Component[] { botonHistorial });
 		if (puedeInscribirse) {
 			JButton botonInscribirme = new JButton("Inscribirme");
 			botonInscribirme.addActionListener(e -> inscribirme());
@@ -62,6 +65,7 @@ public class PanelTorneosParticipantes extends PanelDeporteBase{
 		}
 		llenarTablaTorneos(modelo, mostrados, yo);
 	}
+
 	private Torneo seleccionado() {
 		int filaSel = tabla.getSelectedRow();
 		if (filaSel < 0) {
@@ -125,7 +129,5 @@ public class PanelTorneosParticipantes extends PanelDeporteBase{
 			error(ex.getMessage());
 		}
 	}
-	
-	
 
 }

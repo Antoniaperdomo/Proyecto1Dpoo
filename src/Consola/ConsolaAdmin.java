@@ -37,27 +37,18 @@ import Usuario.Participante;
 import Usuario.Socio;
 import Usuario.Usuario;
 
-public class ConsolaAdmin extends ConsolaBase{
+public class ConsolaAdmin extends ConsolaBase {
 	public static void main(String[] args) {
 		new ConsolaAdmin().correr();
 	}
 
 	private static final long DIA_MS = 24L * 60 * 60 * 1000;
 	private static final String[] DEPORTES_CONJUNTO = { "FUTBOL", "BALONCESTO", "VOLEIBOL" };
-	private static final String[] CATEGORIAS = { Categoria.SUB13, Categoria.SUB15, Categoria.SUB17,
-			Categoria.MAYORES };
+	private static final String[] CATEGORIAS = { Categoria.SUB13, Categoria.SUB15, Categoria.SUB17, Categoria.MAYORES };
 
-	private static final String[] OPCIONES = { 
-			"Turnos de empleados", 
-			"Sugerencias de productos", 
-			"Socios", 
-			"Equipos",
-			"Inventario y catálogo de productos", 
-			"Reportes de ventas", 
-			"Reportes de partidos y rankings",
-			"Reportes de entrenamiento y desempeño", 
-			"Reportes de instalaciones",
-			"Torneo"};
+	private static final String[] OPCIONES = { "Turnos de empleados", "Sugerencias de productos", "Socios", "Equipos",
+			"Inventario y catálogo de productos", "Reportes de ventas", "Reportes de partidos y rankings",
+			"Reportes de entrenamiento y desempeño", "Reportes de instalaciones", "Torneo" };
 
 	@Override
 	protected String titulo() {
@@ -108,9 +99,8 @@ public class ConsolaAdmin extends ConsolaBase{
 			menuTorneos();
 			break;
 		}
-		
-	}
 
+	}
 
 	private Administrador admin() {
 		return (Administrador) usuarioActual;
@@ -179,7 +169,6 @@ public class ConsolaAdmin extends ConsolaBase{
 		info(reporte.trim());
 	}
 
-
 	private void menuTurnos() {
 		String[] ops = { "Evaluar solicitudes de cambio de turno", "Asignar un turno a un empleado",
 				"Ver los turnos de los empleados" };
@@ -247,7 +236,6 @@ public class ConsolaAdmin extends ConsolaBase{
 		}
 	}
 
-
 	private void evaluarSugerencias() {
 		ArrayList<SugerenciaProducto> pendientes = admin().getSugerenciasPendientes(datos.getSugerencias());
 		SugerenciaProducto sugerencia = elegir("Sugerencias pendientes", pendientes,
@@ -263,7 +251,6 @@ public class ConsolaAdmin extends ConsolaBase{
 			info("Sugerencia rechazada.");
 		}
 	}
-
 
 	private void menuSocios() {
 		String[] ops = { "Crear un socio", "Dar de baja a un socio", "Ver la lista de socios" };
@@ -310,7 +297,6 @@ public class ConsolaAdmin extends ConsolaBase{
 					+ s.getPuntosFidelidad() + " | equipos " + s.getEquipos().size());
 		}
 	}
-
 
 	private void menuEquipos() {
 		String[] ops = { "Crear un equipo", "Inscribir un socio en un equipo", "Dar de baja un equipo",
@@ -402,10 +388,9 @@ public class ConsolaAdmin extends ConsolaBase{
 		}
 	}
 
-
 	private void menuInventario() {
-		String[] ops = { "Ver el estado del inventario", "Reabastecer un artículo", "Mover un artículo entre ubicaciones",
-				"Agregar un producto al catálogo", "Crear una ubicación" };
+		String[] ops = { "Ver el estado del inventario", "Reabastecer un artículo",
+				"Mover un artículo entre ubicaciones", "Agregar un producto al catálogo", "Crear una ubicación" };
 		int op = entrada.elegirOpccion("Inventario y catálogo", ops);
 		if (op == 1) {
 			mostrarReporte(admin().reporteEstadoInventario(datos.getInventario()));
@@ -505,7 +490,6 @@ public class ConsolaAdmin extends ConsolaBase{
 		info("Ubicación creada: " + nombre);
 	}
 
-
 	private void menuReporteVentas() {
 		String[] ops = { "Ventas entre dos fechas", "Ventas por periodo (diario, semanal, mensual)" };
 		int op = entrada.elegirOpccion("Reportes de ventas", ops);
@@ -535,7 +519,6 @@ public class ConsolaAdmin extends ConsolaBase{
 			info("  " + e.getKey() + ": $" + String.format("%.2f", e.getValue()));
 		}
 	}
-
 
 	private void menuReportePartidos() {
 		String[] ops = { "Resultados de los partidos", "Evolución del ranking de una disciplina",
@@ -571,7 +554,6 @@ public class ConsolaAdmin extends ConsolaBase{
 		mostrarReporte(admin().reporteEvolucionRanking(inscripciones, deporteIndividual(disciplina)));
 	}
 
-
 	private void menuReporteEntrenamiento() {
 		String[] ops = { "Asistencia a entrenamientos entre dos fechas", "Desempeño de un jugador",
 				"Desempeño de todos los socios activos", "Historial de sesiones de entrenamiento" };
@@ -599,266 +581,265 @@ public class ConsolaAdmin extends ConsolaBase{
 		}
 	}
 
-
 	private void menuReporteInstalaciones() {
 		String[] ops = { "Estado de las instalaciones en una fecha y hora", "Historial de reservas" };
 		int op = entrada.elegirOpccion("Instalaciones", ops);
 		if (op == 1) {
 			Date fecha = entrada.leerFcha("Fecha");
 			int hora = entrada.leerEntero("Hora del bloque", 0, 23);
-			mostrarReporte(admin().reporteEstadoInstalaciones(datos.getInstalaciones(), fecha,
-					bloqueHorario(fecha, hora)));
+			mostrarReporte(
+					admin().reporteEstadoInstalaciones(datos.getInstalaciones(), fecha, bloqueHorario(fecha, hora)));
 		} else if (op == 2) {
 			mostrarReporte(admin().historialReservas(datos.getInstalaciones()));
 		}
 	}
-	
+
 	// Torneos (HU16 a HU21)
 
-		private static final String[] TIPOS_TORNEO = { "RECREATIVO", "COMPETITIVO" };
-		private static final String[] DEPORTES_TORNEO = { "FUTBOL", "BALONCESTO", "VOLEIBOL", "TENIS", "PADEL",
-				"TENISDEMESA" };
-		private static final String[] NIVELES = { DeporteIndividual.PRINCIPIANTE, DeporteIndividual.INTERMEDIO,
-				DeporteIndividual.AVANZADO };
-		private static final String[] MODALIDADES = { Torneo.SENCILLOS, Torneo.DOBLES };
-		private static final String TODOS = "TODOS";
+	private static final String[] TIPOS_TORNEO = { "RECREATIVO", "COMPETITIVO" };
+	private static final String[] DEPORTES_TORNEO = { "FUTBOL", "BALONCESTO", "VOLEIBOL", "TENIS", "PADEL",
+			"TENISDEMESA" };
+	private static final String[] NIVELES = { DeporteIndividual.PRINCIPIANTE, DeporteIndividual.INTERMEDIO,
+			DeporteIndividual.AVANZADO };
+	private static final String[] MODALIDADES = { Torneo.SENCILLOS, Torneo.DOBLES };
+	private static final String TODOS = "TODOS";
 
-		private void menuTorneos() {
-			String[] ops = { "Crear un torneo", "Ver los torneos y su historial", "Iniciar un torneo",
-					"Registrar el resultado de un encuentro", "Finalizar un torneo", "Registrar un participante externo",
-					"Inscribir a un externo en un torneo", "Retirar a un externo de un torneo" };
-			int op = entrada.elegirOpccion("Torneos", ops);
-			if (op == 1) {
-				crearTorneo();
-			} else if (op == 2) {
-				verTorneos();
-			} else if (op == 3) {
-				iniciarTorneo();
-			} else if (op == 4) {
-				registrarResultadoEncuentro();
-			} else if (op == 5) {
-				finalizarTorneo();
-			} else if (op == 6) {
-				registrarExterno();
-			} else if (op == 7) {
-				inscribirExterno();
-			} else if (op == 8) {
-				retirarExterno();
-			}
+	private void menuTorneos() {
+		String[] ops = { "Crear un torneo", "Ver los torneos y su historial", "Iniciar un torneo",
+				"Registrar el resultado de un encuentro", "Finalizar un torneo", "Registrar un participante externo",
+				"Inscribir a un externo en un torneo", "Retirar a un externo de un torneo" };
+		int op = entrada.elegirOpccion("Torneos", ops);
+		if (op == 1) {
+			crearTorneo();
+		} else if (op == 2) {
+			verTorneos();
+		} else if (op == 3) {
+			iniciarTorneo();
+		} else if (op == 4) {
+			registrarResultadoEncuentro();
+		} else if (op == 5) {
+			finalizarTorneo();
+		} else if (op == 6) {
+			registrarExterno();
+		} else if (op == 7) {
+			inscribirExterno();
+		} else if (op == 8) {
+			retirarExterno();
 		}
+	}
 
-		private ArrayList<Torneo> torneosEnEstado(String estado) {
-			return CatalogoTorneos.filtrar(datos.getTorneos(), estado, null, null);
+	private ArrayList<Torneo> torneosEnEstado(String estado) {
+		return CatalogoTorneos.filtrar(datos.getTorneos(), estado, null, null);
+	}
+
+	private Torneo elegirTorneo(String titulo, ArrayList<Torneo> candidatos) {
+		return elegir(titulo, candidatos, t -> CatalogoTorneos.resumen(t));
+	}
+
+	// HU16
+	private void crearTorneo() {
+		String tipo = elegirTexto("Tipo de torneo", TIPOS_TORNEO);
+		if (tipo == null) {
+			return;
 		}
-
-		private Torneo elegirTorneo(String titulo, ArrayList<Torneo> candidatos) {
-			return elegir(titulo, candidatos, t -> CatalogoTorneos.resumen(t));
+		String nombre = entrada.leerTexto("Nombre del torneo");
+		String nombreDeporte = elegirTexto("Deporte o disciplina", DEPORTES_TORNEO);
+		if (nombreDeporte == null) {
+			return;
 		}
-
-		// HU16
-		private void crearTorneo() {
-			String tipo = elegirTexto("Tipo de torneo", TIPOS_TORNEO);
-			if (tipo == null) {
-				return;
-			}
-			String nombre = entrada.leerTexto("Nombre del torneo");
-			String nombreDeporte = elegirTexto("Deporte o disciplina", DEPORTES_TORNEO);
-			if (nombreDeporte == null) {
-				return;
-			}
-			Deporte deporte;
-			Categoria categoria = null;
-			String nivel = null;
-			String modalidad = null;
-			if (Arrays.asList(DISCIPLINAS).contains(nombreDeporte)) {
-				deporte = deporteIndividual(nombreDeporte);
-				nivel = elegirTexto("Nivel del torneo", NIVELES);
-				if (nivel == null) {
-					return;
-				}
-				modalidad = elegirTexto("Modalidad", MODALIDADES);
-				if (modalidad == null) {
-					return;
-				}
-			} else {
-				deporte = crearDeporteConjunto(nombreDeporte);
-				String nombreCategoria = elegirTexto("Categoría", CATEGORIAS);
-				if (nombreCategoria == null) {
-					return;
-				}
-				categoria = new Categoria(nombreCategoria);
-			}
-			int cupos = entrada.leerEntero("Cupos totales", 2, 1000);
-			Date inicio = entrada.leerFcha("Fecha de inicio del torneo");
-			Date limite = entrada.leerFcha("Fecha límite de reserva (hasta ahí hay cupos preferenciales)");
-			Torneo torneo;
-			if (tipo.equals("RECREATIVO")) {
-				double tarifa = entrada.leerDecimal("Tarifa de inscripción (0 si es gratis)", 0);
-				int bono = entrada.leerEntero("Porcentaje del bono de descuento para el ganador", 1, 100);
-				torneo = admin().crearTorneoRecreativo(datos.getTorneos(), nombre, deporte, categoria, nivel, modalidad,
-						cupos, inicio, limite, tarifa, bono);
-			} else {
-				double tarifa = entrada.leerDecimal("Tarifa de inscripción", 1);
-				torneo = admin().crearTorneoCompetitivo(datos.getTorneos(), nombre, deporte, categoria, nivel, modalidad,
-						cupos, inicio, limite, tarifa);
-			}
-			info("Torneo creado:");
-			info(CatalogoTorneos.resumen(torneo));
-		}
-
-		// HU17
-		private void verTorneos() {
-			String[] filtros = { TODOS, Torneo.ABIERTO, Torneo.EN_CURSO, Torneo.FINALIZADO };
-			String filtro = elegirTexto("¿Qué torneos quiere ver?", filtros);
-			if (filtro == null) {
-				return;
-			}
-			ArrayList<Torneo> lista = torneosEnEstado(filtro.equals(TODOS) ? null : filtro);
-			mostrarReporte(CatalogoTorneos.listar(lista));
-			if (lista.isEmpty() || !entrada.leerSiNo("¿Ver el historial detallado de alguno?")) {
-				return;
-			}
-			Torneo torneo = elegirTorneo("Torneo", lista);
-			if (torneo != null) {
-				mostrarReporte(admin().historialTorneo(datos.getTorneos(), torneo.getId()));
-			}
-		}
-
-		// HU18
-		private void iniciarTorneo() {
-			Torneo torneo = elegirTorneo("¿Qué torneo inicia?", torneosEnEstado(Torneo.ABIERTO));
-			if (torneo == null) {
-				return;
-			}
-			info("Inscritos: " + torneo.getInscripciones().size() + " de " + torneo.getCupos() + " cupos.");
-			if (!entrada.leerSiNo("Al iniciar se cierran las inscripciones. ¿Continuar?")) {
-				return;
-			}
-			admin().iniciarTorneo(torneo);
-			info("Torneo iniciado. Encuentros generados: " + torneo.getEncuentros().size());
-		}
-
-		// HU19
-		private void registrarResultadoEncuentro() {
-			Torneo torneo = elegirTorneo("¿En qué torneo registra el resultado?", torneosEnEstado(Torneo.EN_CURSO));
-			if (torneo == null) {
-				return;
-			}
-			ArrayList<EncuentroTorneo> pendientes = new ArrayList<EncuentroTorneo>();
-			for (EncuentroTorneo e : torneo.getEncuentros()) {
-				if (!e.isJugado()) {
-					pendientes.add(e);
-				}
-			}
-			EncuentroTorneo encuentro = elegir("Encuentros sin resultado", pendientes, e -> e.toString());
-			if (encuentro == null) {
-				return;
-			}
-			int local = entrada.leerEntero("Marcador de " + encuentro.getLocal().getNombre(), 0, 999);
-			int visitante = entrada.leerEntero("Marcador de " + encuentro.getVisitante().getNombre(), 0, 999);
-			admin().registrarResultadoEncuentro(torneo, encuentro, local, visitante);
-			info("Resultado registrado. Encuentros por jugar: " + torneo.encuentrosFaltantes());
-		}
-
-		// HU18
-		private void finalizarTorneo() {
-			Torneo torneo = elegirTorneo("¿Qué torneo finaliza?", torneosEnEstado(Torneo.EN_CURSO));
-			if (torneo == null) {
-				return;
-			}
-			admin().finalizarTorneo(torneo);
-			info("Torneo finalizado.");
-			mostrarReporte(admin().historialTorneo(datos.getTorneos(), torneo.getId()));
-		}
-
-		private ArrayList<Externo> externos() {
-			ArrayList<Externo> lista = new ArrayList<Externo>();
-			for (Usuario u : datos.getUsuarios()) {
-				if (u instanceof Externo) {
-					lista.add((Externo) u);
-				}
-			}
-			return lista;
-		}
-
-		private Externo elegirExterno(String titulo, ArrayList<Externo> candidatos) {
-			return elegir(titulo, candidatos, x -> x.getNombre() + " (id " + x.getId() + ")");
-		}
-
-		// HU20
-		private void registrarExterno() {
-			String nombre = entrada.leerTexto("Nombre completo");
-			String login = entrada.leerTexto("Login");
-			String password = entrada.leerTexto("Contraseña");
-			Date nacimiento = entrada.leerFcha("Fecha de nacimiento");
-			boolean estudiante = entrada.leerSiNo("¿Es estudiante de la universidad?");
-			Externo externo = admin().registrarExterno(datos.getUsuarios(), siguienteIdUsuario(), nombre, login, password,
-					nacimiento, estudiante);
-			info("Participante externo registrado: " + externo.getNombre() + " (id " + externo.getId() + ")");
-		}
-
-		private ArrayList<Torneo> torneosIndividualesAbiertos() {
-			ArrayList<Torneo> lista = new ArrayList<Torneo>();
-			for (Torneo t : torneosEnEstado(Torneo.ABIERTO)) {
-				if (t.esIndividual()) {
-					lista.add(t);
-				}
-			}
-			return lista;
-		}
-
-		// HU21
-		private void inscribirExterno() {
-			Torneo torneo = elegirTorneo("¿En qué torneo lo inscribe?", torneosIndividualesAbiertos());
-			if (torneo == null) {
-				return;
-			}
-			Externo externo = elegirExterno("¿Qué externo inscribe?", externos());
-			if (externo == null) {
-				return;
-			}
-			String nivel = elegirTexto("Nivel declarado por el externo", NIVELES);
+		Deporte deporte;
+		Categoria categoria = null;
+		String nivel = null;
+		String modalidad = null;
+		if (Arrays.asList(DISCIPLINAS).contains(nombreDeporte)) {
+			deporte = deporteIndividual(nombreDeporte);
+			nivel = elegirTexto("Nivel del torneo", NIVELES);
 			if (nivel == null) {
 				return;
 			}
-			Participante companero = null;
-			if (Torneo.DOBLES.equals(torneo.getModalidad())) {
-				ArrayList<Participante> posibles = new ArrayList<Participante>();
-				posibles.addAll(sociosActivos());
-				for (Externo x : externos()) {
-					if (x.getId() != externo.getId()) {
-						posibles.add(x);
-					}
-				}
-				companero = elegir("¿Quién es su compañero?", posibles, p -> p.getNombre() + " (id " + p.getId() + ")");
-				if (companero == null) {
-					return;
-				}
+			modalidad = elegirTexto("Modalidad", MODALIDADES);
+			if (modalidad == null) {
+				return;
 			}
-			InscripcionTorneo inscripcion = admin().inscribirExterno(torneo, externo, nivel, companero, datos.getUsuarios(),
-					todosLosSocios(), new Date());
-			info("Inscripción realizada en cupo " + inscripcion.getTipoCupo().toLowerCase() + ". Tarifa: $"
-					+ inscripcion.getTarifaPagada());
+		} else {
+			deporte = crearDeporteConjunto(nombreDeporte);
+			String nombreCategoria = elegirTexto("Categoría", CATEGORIAS);
+			if (nombreCategoria == null) {
+				return;
+			}
+			categoria = new Categoria(nombreCategoria);
 		}
+		int cupos = entrada.leerEntero("Cupos totales", 2, 1000);
+		Date inicio = entrada.leerFcha("Fecha de inicio del torneo");
+		Date limite = entrada.leerFcha("Fecha límite de reserva (hasta ahí hay cupos preferenciales)");
+		Torneo torneo;
+		if (tipo.equals("RECREATIVO")) {
+			double tarifa = entrada.leerDecimal("Tarifa de inscripción (0 si es gratis)", 0);
+			int bono = entrada.leerEntero("Porcentaje del bono de descuento para el ganador", 1, 100);
+			torneo = admin().crearTorneoRecreativo(datos.getTorneos(), nombre, deporte, categoria, nivel, modalidad,
+					cupos, inicio, limite, tarifa, bono);
+		} else {
+			double tarifa = entrada.leerDecimal("Tarifa de inscripción", 1);
+			torneo = admin().crearTorneoCompetitivo(datos.getTorneos(), nombre, deporte, categoria, nivel, modalidad,
+					cupos, inicio, limite, tarifa);
+		}
+		info("Torneo creado:");
+		info(CatalogoTorneos.resumen(torneo));
+	}
 
-		// HU21
-		private void retirarExterno() {
-			Torneo torneo = elegirTorneo("¿De qué torneo lo retira?", torneosIndividualesAbiertos());
-			if (torneo == null) {
-				return;
+	// HU17
+	private void verTorneos() {
+		String[] filtros = { TODOS, Torneo.ABIERTO, Torneo.EN_CURSO, Torneo.FINALIZADO };
+		String filtro = elegirTexto("¿Qué torneos quiere ver?", filtros);
+		if (filtro == null) {
+			return;
+		}
+		ArrayList<Torneo> lista = torneosEnEstado(filtro.equals(TODOS) ? null : filtro);
+		mostrarReporte(CatalogoTorneos.listar(lista));
+		if (lista.isEmpty() || !entrada.leerSiNo("¿Ver el historial detallado de alguno?")) {
+			return;
+		}
+		Torneo torneo = elegirTorneo("Torneo", lista);
+		if (torneo != null) {
+			mostrarReporte(admin().historialTorneo(datos.getTorneos(), torneo.getId()));
+		}
+	}
+
+	// HU18
+	private void iniciarTorneo() {
+		Torneo torneo = elegirTorneo("¿Qué torneo inicia?", torneosEnEstado(Torneo.ABIERTO));
+		if (torneo == null) {
+			return;
+		}
+		info("Inscritos: " + torneo.getInscripciones().size() + " de " + torneo.getCupos() + " cupos.");
+		if (!entrada.leerSiNo("Al iniciar se cierran las inscripciones. ¿Continuar?")) {
+			return;
+		}
+		admin().iniciarTorneo(torneo);
+		info("Torneo iniciado. Encuentros generados: " + torneo.getEncuentros().size());
+	}
+
+	// HU19
+	private void registrarResultadoEncuentro() {
+		Torneo torneo = elegirTorneo("¿En qué torneo registra el resultado?", torneosEnEstado(Torneo.EN_CURSO));
+		if (torneo == null) {
+			return;
+		}
+		ArrayList<EncuentroTorneo> pendientes = new ArrayList<EncuentroTorneo>();
+		for (EncuentroTorneo e : torneo.getEncuentros()) {
+			if (!e.isJugado()) {
+				pendientes.add(e);
 			}
-			ArrayList<Externo> inscritos = new ArrayList<Externo>();
+		}
+		EncuentroTorneo encuentro = elegir("Encuentros sin resultado", pendientes, e -> e.toString());
+		if (encuentro == null) {
+			return;
+		}
+		int local = entrada.leerEntero("Marcador de " + encuentro.getLocal().getNombre(), 0, 999);
+		int visitante = entrada.leerEntero("Marcador de " + encuentro.getVisitante().getNombre(), 0, 999);
+		admin().registrarResultadoEncuentro(torneo, encuentro, local, visitante);
+		info("Resultado registrado. Encuentros por jugar: " + torneo.encuentrosFaltantes());
+	}
+
+	// HU18
+	private void finalizarTorneo() {
+		Torneo torneo = elegirTorneo("¿Qué torneo finaliza?", torneosEnEstado(Torneo.EN_CURSO));
+		if (torneo == null) {
+			return;
+		}
+		admin().finalizarTorneo(torneo);
+		info("Torneo finalizado.");
+		mostrarReporte(admin().historialTorneo(datos.getTorneos(), torneo.getId()));
+	}
+
+	private ArrayList<Externo> externos() {
+		ArrayList<Externo> lista = new ArrayList<Externo>();
+		for (Usuario u : datos.getUsuarios()) {
+			if (u instanceof Externo) {
+				lista.add((Externo) u);
+			}
+		}
+		return lista;
+	}
+
+	private Externo elegirExterno(String titulo, ArrayList<Externo> candidatos) {
+		return elegir(titulo, candidatos, x -> x.getNombre() + " (id " + x.getId() + ")");
+	}
+
+	// HU20
+	private void registrarExterno() {
+		String nombre = entrada.leerTexto("Nombre completo");
+		String login = entrada.leerTexto("Login");
+		String password = entrada.leerTexto("Contraseña");
+		Date nacimiento = entrada.leerFcha("Fecha de nacimiento");
+		boolean estudiante = entrada.leerSiNo("¿Es estudiante de la universidad?");
+		Externo externo = admin().registrarExterno(datos.getUsuarios(), siguienteIdUsuario(), nombre, login, password,
+				nacimiento, estudiante);
+		info("Participante externo registrado: " + externo.getNombre() + " (id " + externo.getId() + ")");
+	}
+
+	private ArrayList<Torneo> torneosIndividualesAbiertos() {
+		ArrayList<Torneo> lista = new ArrayList<Torneo>();
+		for (Torneo t : torneosEnEstado(Torneo.ABIERTO)) {
+			if (t.esIndividual()) {
+				lista.add(t);
+			}
+		}
+		return lista;
+	}
+
+	// HU21
+	private void inscribirExterno() {
+		Torneo torneo = elegirTorneo("¿En qué torneo lo inscribe?", torneosIndividualesAbiertos());
+		if (torneo == null) {
+			return;
+		}
+		Externo externo = elegirExterno("¿Qué externo inscribe?", externos());
+		if (externo == null) {
+			return;
+		}
+		String nivel = elegirTexto("Nivel declarado por el externo", NIVELES);
+		if (nivel == null) {
+			return;
+		}
+		Participante companero = null;
+		if (Torneo.DOBLES.equals(torneo.getModalidad())) {
+			ArrayList<Participante> posibles = new ArrayList<Participante>();
+			posibles.addAll(sociosActivos());
 			for (Externo x : externos()) {
-				if (torneo.buscarInscripcion(x) != null) {
-					inscritos.add(x);
+				if (x.getId() != externo.getId()) {
+					posibles.add(x);
 				}
 			}
-			Externo externo = elegirExterno("¿Qué externo retira?", inscritos);
-			if (externo == null) {
+			companero = elegir("¿Quién es su compañero?", posibles, p -> p.getNombre() + " (id " + p.getId() + ")");
+			if (companero == null) {
 				return;
 			}
-			InscripcionTorneo retirada = admin().retirarExterno(torneo, externo);
-			info(torneo.mensajeRetiro(retirada));
 		}
+		InscripcionTorneo inscripcion = admin().inscribirExterno(torneo, externo, nivel, companero, datos.getUsuarios(),
+				todosLosSocios(), new Date());
+		info("Inscripción realizada en cupo " + inscripcion.getTipoCupo().toLowerCase() + ". Tarifa: $"
+				+ inscripcion.getTarifaPagada());
+	}
+
+	// HU21
+	private void retirarExterno() {
+		Torneo torneo = elegirTorneo("¿De qué torneo lo retira?", torneosIndividualesAbiertos());
+		if (torneo == null) {
+			return;
+		}
+		ArrayList<Externo> inscritos = new ArrayList<Externo>();
+		for (Externo x : externos()) {
+			if (torneo.buscarInscripcion(x) != null) {
+				inscritos.add(x);
+			}
+		}
+		Externo externo = elegirExterno("¿Qué externo retira?", inscritos);
+		if (externo == null) {
+			return;
+		}
+		InscripcionTorneo retirada = admin().retirarExterno(torneo, externo);
+		info(torneo.mensajeRetiro(retirada));
+	}
 
 }

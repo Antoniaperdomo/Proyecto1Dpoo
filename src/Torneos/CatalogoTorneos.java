@@ -6,7 +6,9 @@ public class CatalogoTorneos {
 	private CatalogoTorneos() {
 	}
 
-	/** Filtra por estado, tipo o deporte; los filtros nulos o vacios no se aplican. */
+	/**
+	 * Filtra por estado, tipo o deporte; los filtros nulos o vacios no se aplican.
+	 */
 	public static ArrayList<Torneo> filtrar(ArrayList<Torneo> todos, String estado, String tipo, String deporte) {
 		ArrayList<Torneo> resultado = new ArrayList<Torneo>();
 		for (Torneo t : todos) {
@@ -43,8 +45,8 @@ public class CatalogoTorneos {
 				: "categoria " + t.getCategoria().getNombre();
 		String premio = t instanceof TorneoRecreativo ? "bono " + ((TorneoRecreativo) t).getPorcentajeBono() + "%"
 				: "tarifa $" + t.getTarifa();
-		return "[" + t.getId() + "] " + t.getNombre() + " - " + t.getTipo() + " - " + t.getDeporte().getNombre()
-				+ " (" + categoriaONivel + ") - " + premio + " - inicia " + t.getFechaInicio() + " - cupos regulares "
+		return "[" + t.getId() + "] " + t.getNombre() + " - " + t.getTipo() + " - " + t.getDeporte().getNombre() + " ("
+				+ categoriaONivel + ") - " + premio + " - inicia " + t.getFechaInicio() + " - cupos regulares "
 				+ t.contarOcupados(InscripcionTorneo.REGULAR) + "/" + t.getCuposRegulares() + ", preferenciales "
 				+ t.contarOcupados(InscripcionTorneo.PREFERENCIAL) + "/" + t.getCuposPreferenciales() + " - "
 				+ t.getEstado();

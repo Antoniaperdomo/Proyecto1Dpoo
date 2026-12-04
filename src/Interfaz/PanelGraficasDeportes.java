@@ -1,6 +1,7 @@
 package Interfaz;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -241,9 +242,11 @@ public class PanelGraficasDeportes extends PanelDeporteBase {
 		comboCompetencia.addActionListener(e -> actualizarPastel());
 		comboTemporada.addActionListener(e -> actualizarPastel());
 		JPanel p = new JPanel(new BorderLayout());
-		p.add(columna(fila(new JLabel("Ver:"), comboModo, new JLabel("Disciplina (jugador):"), comboDisciplinaPastel),
-				fila(new JLabel("Equipo / jugador:"), comboSujeto, new JLabel("Competencia:"), comboCompetencia,
-						new JLabel("Temporada:"), comboTemporada)),
+		p.add(columna(new JPanel[] {
+				fila(new Component[] { new JLabel("Ver:"), comboModo, new JLabel("Disciplina (jugador):"),
+						comboDisciplinaPastel }),
+				fila(new Component[] { new JLabel("Equipo / jugador:"), comboSujeto, new JLabel("Competencia:"),
+						comboCompetencia, new JLabel("Temporada:"), comboTemporada }) }),
 				BorderLayout.NORTH);
 		p.add(pastel, BorderLayout.CENTER);
 		return p;
@@ -304,10 +307,11 @@ public class PanelGraficasDeportes extends PanelDeporteBase {
 		comboJugadorLineas.addActionListener(e -> actualizarLineas());
 		comboCantidad.addActionListener(e -> actualizarLineas());
 		JPanel p = new JPanel(new BorderLayout());
-		p.add(fila(new JLabel("Disciplina:"), comboDisciplinaLineas, new JLabel("Jugador:"), comboJugadorLineas,
-				new JLabel("Mostrar:"), comboCantidad), BorderLayout.NORTH);
+		p.add(fila(new Component[] { new JLabel("Disciplina:"), comboDisciplinaLineas, new JLabel("Jugador:"),
+				comboJugadorLineas, new JLabel("Mostrar:"), comboCantidad }), BorderLayout.NORTH);
 		p.add(lineas, BorderLayout.CENTER);
-		p.add(fila(new JLabel("Cada punto es el ELO después de un partido (\"Inicio\" = ELO al inscribirse).")),
+		p.add(fila(new Component[] {
+				new JLabel("Cada punto es el ELO después de un partido (\"Inicio\" = ELO al inscribirse).") }),
 				BorderLayout.SOUTH);
 		return p;
 	}
@@ -337,10 +341,11 @@ public class PanelGraficasDeportes extends PanelDeporteBase {
 		comboEstadoBarras.addActionListener(e -> actualizarBarras());
 		comboDeporteBarras.addActionListener(e -> actualizarBarras());
 		JPanel p = new JPanel(new BorderLayout());
-		p.add(fila(new JLabel("Estado:"), comboEstadoBarras, new JLabel("Deporte:"), comboDeporteBarras),
-				BorderLayout.NORTH);
+		p.add(fila(new Component[] { new JLabel("Estado:"), comboEstadoBarras, new JLabel("Deporte:"),
+				comboDeporteBarras }), BorderLayout.NORTH);
 		p.add(barras, BorderLayout.CENTER);
-		p.add(fila(new JLabel("Cada barra es un torneo (#id). Sirve para ver qué torneos tienen más demanda.")),
+		p.add(fila(new Component[] {
+				new JLabel("Cada barra es un torneo (#id). Sirve para ver qué torneos tienen más demanda.") }),
 				BorderLayout.SOUTH);
 		return p;
 	}

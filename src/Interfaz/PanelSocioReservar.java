@@ -1,6 +1,5 @@
 package Interfaz;
 
-
 import java.awt.*;
 import java.util.Calendar;
 import java.util.Date;
@@ -29,11 +28,16 @@ public class PanelSocioReservar extends JPanel {
 		setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 		JPanel form = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		form.setBorder(BorderFactory.createTitledBorder("Nueva reserva"));
-		form.add(new JLabel("Disciplina:")); form.add(disciplina);
-		form.add(new JLabel("Fecha (aaaa-mm-dd):")); form.add(fecha);
-		form.add(new JLabel("Hora:")); form.add(hora);
-		form.add(new JLabel("Modalidad:")); form.add(modalidad);
-		form.add(new JLabel("Jugadores:")); form.add(jugadores);
+		form.add(new JLabel("Disciplina:"));
+		form.add(disciplina);
+		form.add(new JLabel("Fecha (aaaa-mm-dd):"));
+		form.add(fecha);
+		form.add(new JLabel("Hora:"));
+		form.add(hora);
+		form.add(new JLabel("Modalidad:"));
+		form.add(modalidad);
+		form.add(new JLabel("Jugadores:"));
+		form.add(jugadores);
 		JButton b = new JButton("Reservar");
 		b.addActionListener(e -> reservar());
 		form.add(b);
@@ -58,10 +62,13 @@ public class PanelSocioReservar extends JPanel {
 			Calendar c = Calendar.getInstance();
 			c.setTime(f);
 			c.set(Calendar.HOUR_OF_DAY, (Integer) hora.getValue());
-			c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0);
+			c.set(Calendar.MINUTE, 0);
+			c.set(Calendar.SECOND, 0);
+			c.set(Calendar.MILLISECOND, 0);
 			ReservaInstalacion r = socio.reservar(datos.getInstalaciones(), (String) disciplina.getSelectedItem(), f,
 					c.getTime(), (String) modalidad.getSelectedItem(), (Integer) jugadores.getValue());
-			Util.info(this, "Reserva confirmada en " + r.getInstalacion().getNombre() + " a las " + hora.getValue() + ":00");
+			Util.info(this,
+					"Reserva confirmada en " + r.getInstalacion().getNombre() + " a las " + hora.getValue() + ":00");
 			refrescar();
 		} catch (RuntimeException ex) {
 			Util.error(this, ex.getMessage());

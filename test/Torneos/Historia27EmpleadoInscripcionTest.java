@@ -45,8 +45,8 @@ public class Historia27EmpleadoInscripcionTest {
 		Fisioterapeuta f = new Fisioterapeuta(60, "Fisio", "fisio", "1234", Fixture.fecha("1988-01-01"),
 				Fixture.fecha("2020-01-01"));
 		turnos.add(new Turno(f, diaDelTorneo, 8, 12));
-		IllegalStateException ex = assertThrows(IllegalStateException.class, () -> t.inscribirParticipante(f, null,
-				null, new ArrayList<Socio>(), turnos, Fixture.ANTES_DEL_LIMITE));
+		IllegalStateException ex = assertThrows(IllegalStateException.class,
+				() -> t.inscribirParticipante(f, null, null, new ArrayList<Socio>(), turnos, Fixture.ANTES_DEL_LIMITE));
 		assertTrue(ex.getMessage().contains(diaDelTorneo));
 		assertTrue(ex.getMessage().contains("8 a 12"));
 	}
@@ -64,8 +64,8 @@ public class Historia27EmpleadoInscripcionTest {
 	public void torneoDeConjuntoSeRechaza() {
 		Torneo t = Fixture.recreativoFutbol(8);
 		Entrenador e = Fixture.entrenador(50);
-		assertThrows(IllegalArgumentException.class, () -> t.inscribirParticipante(e, null, null,
-				new ArrayList<Socio>(), turnos, Fixture.ANTES_DEL_LIMITE));
+		assertThrows(IllegalArgumentException.class,
+				() -> t.inscribirParticipante(e, null, null, new ArrayList<Socio>(), turnos, Fixture.ANTES_DEL_LIMITE));
 	}
 
 	@Test
@@ -85,8 +85,8 @@ public class Historia27EmpleadoInscripcionTest {
 		Entrenador otro = Fixture.entrenador(51);
 		Entrenador tercero = Fixture.entrenador(52);
 		t.inscribirParticipante(e, null, null, new ArrayList<Socio>(), turnos, Fixture.DESPUES_DEL_LIMITE);
-		assertThrows(IllegalStateException.class, () -> t.inscribirParticipante(e, null, null,
-				new ArrayList<Socio>(), turnos, Fixture.DESPUES_DEL_LIMITE));
+		assertThrows(IllegalStateException.class, () -> t.inscribirParticipante(e, null, null, new ArrayList<Socio>(),
+				turnos, Fixture.DESPUES_DEL_LIMITE));
 		t.inscribirParticipante(otro, null, null, new ArrayList<Socio>(), turnos, Fixture.DESPUES_DEL_LIMITE);
 		assertThrows(IllegalStateException.class, () -> t.inscribirParticipante(tercero, null, null,
 				new ArrayList<Socio>(), turnos, Fixture.DESPUES_DEL_LIMITE));

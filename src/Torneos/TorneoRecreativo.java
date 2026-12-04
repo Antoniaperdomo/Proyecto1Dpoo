@@ -12,9 +12,8 @@ public class TorneoRecreativo extends Torneo {
 
 	private final int porcentajeBono;
 
-	public TorneoRecreativo(int id, String nombre, Deporte deporte, Categoria categoria, String nivel,
-			String modalidad, int cupos, Date fechaInicio, Date fechaLimiteReserva, double tarifa,
-			int porcentajeBono) {
+	public TorneoRecreativo(int id, String nombre, Deporte deporte, Categoria categoria, String nivel, String modalidad,
+			int cupos, Date fechaInicio, Date fechaLimiteReserva, double tarifa, int porcentajeBono) {
 		super(id, nombre, deporte, categoria, nivel, modalidad, cupos, fechaInicio, fechaLimiteReserva);
 		if (tarifa > 0) {
 			throw new IllegalArgumentException("Un torneo recreativo no tiene tarifa de inscripcion");
@@ -44,7 +43,10 @@ public class TorneoRecreativo extends Torneo {
 		return 0;
 	}
 
-	/** HU28: un bono por cada socio del equipo o pareja ganadora; empleados y externos no reciben. */
+	/**
+	 * HU28: un bono por cada socio del equipo o pareja ganadora; empleados y
+	 * externos no reciben.
+	 */
 	@Override
 	protected void entregarPremios(ArrayList<InscripcionTorneo> clasificacion) {
 		for (Participante p : clasificacion.get(0).getIntegrantes()) {

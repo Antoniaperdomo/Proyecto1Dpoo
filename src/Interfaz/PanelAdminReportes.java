@@ -7,12 +7,16 @@ import Deportes.*;
 import Persistencia.DatosClub;
 import Usuario.*;
 
-/** Admin: todos los reportes. Se elige el reporte, se llenan los datos que pide y se pulsa Generar. */
+/**
+ * Admin: todos los reportes. Se elige el reporte, se llenan los datos que pide
+ * y se pulsa Generar.
+ */
 public class PanelAdminReportes extends JPanel {
-	private static final String[] REPORTES = { "Ventas entre dos fechas", "Ventas por periodo", "Resultados de partidos",
-			"Historial de partidos", "Evolución del ranking (disciplina)", "Asistencia a entrenamientos (fechas)",
-			"Desempeño de un jugador (fechas)", "Desempeño de todos los socios (fechas)", "Historial de sesiones",
-			"Estado de instalaciones (fecha y hora)", "Historial de reservas", "Estado del inventario" };
+	private static final String[] REPORTES = { "Ventas entre dos fechas", "Ventas por periodo",
+			"Resultados de partidos", "Historial de partidos", "Evolución del ranking (disciplina)",
+			"Asistencia a entrenamientos (fechas)", "Desempeño de un jugador (fechas)",
+			"Desempeño de todos los socios (fechas)", "Historial de sesiones", "Estado de instalaciones (fecha y hora)",
+			"Historial de reservas", "Estado del inventario" };
 	private final DatosClub datos;
 	private final Administrador admin;
 	private final JComboBox<String> combo = new JComboBox<>(REPORTES);
@@ -29,27 +33,36 @@ public class PanelAdminReportes extends JPanel {
 		this.admin = admin;
 		setLayout(new BorderLayout(6, 6));
 		setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
-		for (Usuario u : datos.getUsuarios()) if (u instanceof Socio) jugador.addItem((Socio) u);
+		for (Usuario u : datos.getUsuarios())
+			if (u instanceof Socio)
+				jugador.addItem((Socio) u);
 		jugador.setRenderer(new DefaultListCellRenderer() {
 			@Override
 			public Component getListCellRendererComponent(JList<?> l, Object v, int i, boolean s, boolean f) {
 				super.getListCellRendererComponent(l, v, i, s, f);
-				if (v instanceof Socio) setText(((Socio) v).getNombre());
+				if (v instanceof Socio)
+					setText(((Socio) v).getNombre());
 				return this;
 			}
 		});
 		JPanel fila1 = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		fila1.add(combo);
-		fila1.add(new JLabel("Desde:")); fila1.add(desde);
-		fila1.add(new JLabel("Hasta (o fecha):")); fila1.add(hasta);
+		fila1.add(new JLabel("Desde:"));
+		fila1.add(desde);
+		fila1.add(new JLabel("Hasta (o fecha):"));
+		fila1.add(hasta);
 		JButton gen = new JButton("Generar");
 		gen.addActionListener(e -> generar());
 		fila1.add(gen);
 		JPanel fila2 = new JPanel(new FlowLayout(FlowLayout.LEFT));
-		fila2.add(new JLabel("Disciplina:")); fila2.add(disciplina);
-		fila2.add(new JLabel("Periodo:")); fila2.add(periodo);
-		fila2.add(new JLabel("Jugador:")); fila2.add(jugador);
-		fila2.add(new JLabel("Hora:")); fila2.add(hora);
+		fila2.add(new JLabel("Disciplina:"));
+		fila2.add(disciplina);
+		fila2.add(new JLabel("Periodo:"));
+		fila2.add(periodo);
+		fila2.add(new JLabel("Jugador:"));
+		fila2.add(jugador);
+		fila2.add(new JLabel("Hora:"));
+		fila2.add(hora);
 		JPanel filtros = new JPanel(new GridLayout(2, 1));
 		filtros.add(fila1);
 		filtros.add(fila2);
@@ -57,18 +70,23 @@ public class PanelAdminReportes extends JPanel {
 		salida.setEditable(false);
 		salida.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
 		add(new JScrollPane(salida), BorderLayout.CENTER);
-		add(new JLabel("Fechas en formato aaaa-mm-dd. Solo se usan los campos que pide cada reporte."), BorderLayout.SOUTH);
+		add(new JLabel("Fechas en formato aaaa-mm-dd. Solo se usan los campos que pide cada reporte."),
+				BorderLayout.SOUTH);
 	}
 
 	private DeporteIndividual deporte(String d) {
-		if (d.equals("TENIS")) return new Tenis(DeporteIndividual.PRINCIPIANTE);
-		if (d.equals("PADEL")) return new Padel(DeporteIndividual.PRINCIPIANTE);
+		if (d.equals("TENIS"))
+			return new Tenis(DeporteIndividual.PRINCIPIANTE);
+		if (d.equals("PADEL"))
+			return new Padel(DeporteIndividual.PRINCIPIANTE);
 		return new TenisMesa(DeporteIndividual.PRINCIPIANTE);
 	}
 
 	private ArrayList<Socio> socios() {
 		ArrayList<Socio> l = new ArrayList<>();
-		for (Usuario u : datos.getUsuarios()) if (u instanceof Socio) l.add((Socio) u);
+		for (Usuario u : datos.getUsuarios())
+			if (u instanceof Socio)
+				l.add((Socio) u);
 		return l;
 	}
 
@@ -90,7 +108,8 @@ public class PanelAdminReportes extends JPanel {
 			if (!rubros.isEmpty()) {
 				sb.append("\n\nTOTALES POR RUBRO\n");
 				for (Map.Entry<String, Double> e : rubros.entrySet())
-					sb.append("  ").append(e.getKey()).append(": $").append(String.format("%.2f", e.getValue())).append("\n");
+					sb.append("  ").append(e.getKey()).append(": $").append(String.format("%.2f", e.getValue()))
+							.append("\n");
 			}
 			return sb.toString();
 		}
@@ -103,7 +122,8 @@ public class PanelAdminReportes extends JPanel {
 			return admin.historialPartidos(datos.getPartidos(), datos.getPartidosPractica());
 		case 4: {
 			ArrayList<InscripcionIndividual> ins = new ArrayList<>();
-			for (Socio s : socios()) ins.addAll(s.getInscripciones());
+			for (Socio s : socios())
+				ins.addAll(s.getInscripciones());
 			return admin.reporteEvolucionRanking(ins, deporte((String) disciplina.getSelectedItem()));
 		}
 		case 5:
@@ -111,9 +131,11 @@ public class PanelAdminReportes extends JPanel {
 					Util.finDelDia(Util.fecha(hasta.getText())));
 		case 6: {
 			Socio s = (Socio) jugador.getSelectedItem();
-			if (s == null) throw new IllegalArgumentException("No hay jugadores.");
-			return admin.reporteDesempenoJugador(s, Util.fecha(desde.getText()), Util.finDelDia(Util.fecha(hasta.getText())),
-					datos.getSesiones(), datos.getPartidos(), datos.getPartidosPractica());
+			if (s == null)
+				throw new IllegalArgumentException("No hay jugadores.");
+			return admin.reporteDesempenoJugador(s, Util.fecha(desde.getText()),
+					Util.finDelDia(Util.fecha(hasta.getText())), datos.getSesiones(), datos.getPartidos(),
+					datos.getPartidosPractica());
 		}
 		case 7:
 			return admin.reporteDesempenoSocios(socios(), Util.fecha(desde.getText()),
@@ -126,7 +148,9 @@ public class PanelAdminReportes extends JPanel {
 			Calendar c = Calendar.getInstance();
 			c.setTime(f);
 			c.set(Calendar.HOUR_OF_DAY, (Integer) hora.getValue());
-			c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0);
+			c.set(Calendar.MINUTE, 0);
+			c.set(Calendar.SECOND, 0);
+			c.set(Calendar.MILLISECOND, 0);
 			return admin.reporteEstadoInstalaciones(datos.getInstalaciones(), f, c.getTime());
 		}
 		case 10:

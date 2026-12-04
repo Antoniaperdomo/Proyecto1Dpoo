@@ -1,11 +1,13 @@
 package Interfaz;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.util.ArrayList;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -42,22 +44,6 @@ public class PanelEquiposSocio extends PanelDeporteBase {
 		}
 	}
 
-	public PanelEquiposSocio(DatosClub datos, Socio socio) {
-		super(datos);
-		this.socio = socio;
-		setLayout(new BorderLayout());
-
-		JButton botonUnirme = new JButton("Unirme");
-		botonUnirme.addActionListener(e -> unirme());
-		add(seccion("Unirme a un equipo", fila(new JLabel("Equipo:"), comboEquipo), fila(new JLabel("Posición:"),
-				campoPosicion, new JLabel("Número de camiseta:"), spinnerCamiseta, botonUnirme)), BorderLayout.NORTH);
-
-		JTable tabla = new JTable(modelo);
-		add(tablaConTitulo("Mis equipos", tabla), BorderLayout.CENTER);
-
-		refrescar();
-	}
-
 	@Override
 	public void refrescar() {
 		disponibles = new ArrayList<Equipo>();
@@ -80,6 +66,25 @@ public class PanelEquiposSocio extends PanelDeporteBase {
 			modelo.addRow(new Object[] { e.getNombre(), e.getDeporte().getNombre(), e.getCategoria().getNombre(),
 					posicion, camiseta, e.getJugadores().size() + "/" + e.getCupoMax() });
 		}
+	}
+
+	public PanelEquiposSocio(DatosClub datos, Socio socio) {
+		super(datos);
+		this.socio = socio;
+		setLayout(new BorderLayout());
+
+		JButton botonUnirme = new JButton("Unirme");
+		botonUnirme.addActionListener(e -> unirme());
+		add(seccion("Unirme a un equipo",
+				new JPanel[] { fila(new Component[] { new JLabel("Equipo:"), comboEquipo }),
+						fila(new Component[] { new JLabel("Posición:"), campoPosicion,
+								new JLabel("Número de camiseta:"), spinnerCamiseta, botonUnirme }) }),
+				BorderLayout.NORTH);
+
+		JTable tabla = new JTable(modelo);
+		add(tablaConTitulo("Mis equipos", tabla), BorderLayout.CENTER);
+
+		refrescar();
 	}
 
 }

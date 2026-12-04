@@ -1,10 +1,12 @@
 package Interfaz;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.util.ArrayList;
 import java.util.Date;
 
 import javax.swing.DefaultListModel;
+import javax.swing.JPanel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -177,13 +179,16 @@ public class PanelPartidoPractica extends PanelDeporteBase {
 		botonResultado.addActionListener(e -> registrarResultado());
 		comboPendientes.addActionListener(e -> actualizarEtiquetas());
 
-		add(columna(
-				seccion("Programar un partido de práctica",
-						fila(new JLabel("Disciplina:"), comboDisciplina, new JLabel("Instalación:"), comboInstalacion,
-								new JLabel("Fecha y hora (yyyy-MM-dd HH:mm):"), campoFecha),
-						fila(new JLabel("Otros jugadores (Ctrl+clic para varios):"), scrollRivales, botonProgramar)),
-				seccion("Registrar resultado (partidos de 2 jugadores)", fila(new JLabel("Partido:"), comboPendientes),
-						fila(etiquetaJugador1, spinnerSets1, etiquetaJugador2, spinnerSets2, botonResultado))),
+		add(columna(new JPanel[] {
+				seccion("Programar un partido de práctica", new JPanel[] {
+						fila(new Component[] { new JLabel("Disciplina:"), comboDisciplina, new JLabel("Instalación:"),
+								comboInstalacion, new JLabel("Fecha y hora (yyyy-MM-dd HH:mm):"), campoFecha }),
+						fila(new Component[] { new JLabel("Otros jugadores (Ctrl+clic para varios):"), scrollRivales,
+								botonProgramar }) }),
+				seccion("Registrar resultado (partidos de 2 jugadores)",
+						new JPanel[] { fila(new Component[] { new JLabel("Partido:"), comboPendientes }),
+								fila(new Component[] { etiquetaJugador1, spinnerSets1, etiquetaJugador2, spinnerSets2,
+										botonResultado }) }) }),
 				BorderLayout.NORTH);
 		add(tablaConTitulo("Mis partidos de práctica", new JTable(modelo)), BorderLayout.CENTER);
 

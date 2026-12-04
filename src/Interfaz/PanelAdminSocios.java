@@ -13,7 +13,9 @@ public class PanelAdminSocios extends JPanel {
 	private final DefaultTableModel tabla = new DefaultTableModel(
 			new String[] { "Id", "Nombre", "Estado", "Puntos", "Equipos" }, 0) {
 		@Override
-		public boolean isCellEditable(int r, int c) { return false; }
+		public boolean isCellEditable(int r, int c) {
+			return false;
+		}
 	};
 	private final JTable jtabla = new JTable(tabla);
 	private final JTextField nombre = new JTextField(), login = new JTextField(), nacimiento = new JTextField();
@@ -29,10 +31,14 @@ public class PanelAdminSocios extends JPanel {
 		JPanel der = new JPanel(new BorderLayout(4, 4));
 		JPanel form = new JPanel(new GridLayout(0, 1, 2, 2));
 		form.setBorder(BorderFactory.createTitledBorder("Crear socio"));
-		form.add(new JLabel("Nombre completo")); form.add(nombre);
-		form.add(new JLabel("Login")); form.add(login);
-		form.add(new JLabel("Contraseña")); form.add(clave);
-		form.add(new JLabel("Nacimiento (aaaa-mm-dd)")); form.add(nacimiento);
+		form.add(new JLabel("Nombre completo"));
+		form.add(nombre);
+		form.add(new JLabel("Login"));
+		form.add(login);
+		form.add(new JLabel("Contraseña"));
+		form.add(clave);
+		form.add(new JLabel("Nacimiento (aaaa-mm-dd)"));
+		form.add(nacimiento);
 		JButton crear = new JButton("Crear socio");
 		crear.addActionListener(e -> crear());
 		form.add(crear);
@@ -47,7 +53,9 @@ public class PanelAdminSocios extends JPanel {
 
 	private ArrayList<Socio> socios() {
 		ArrayList<Socio> l = new ArrayList<>();
-		for (Usuario u : datos.getUsuarios()) if (u instanceof Socio) l.add((Socio) u);
+		for (Usuario u : datos.getUsuarios())
+			if (u instanceof Socio)
+				l.add((Socio) u);
 		return l;
 	}
 
@@ -62,11 +70,15 @@ public class PanelAdminSocios extends JPanel {
 	private void crear() {
 		try {
 			int max = 0;
-			for (Usuario u : datos.getUsuarios()) max = Math.max(max, u.getId());
+			for (Usuario u : datos.getUsuarios())
+				max = Math.max(max, u.getId());
 			Socio s = admin.crearSocio(max + 1, nombre.getText().trim(), login.getText().trim(),
 					new String(clave.getPassword()), Util.fecha(nacimiento.getText()), datos.getUsuarios());
 			Util.info(this, "Socio creado: " + s.getNombre() + " (id " + s.getId() + ")");
-			nombre.setText(""); login.setText(""); clave.setText(""); nacimiento.setText("");
+			nombre.setText("");
+			login.setText("");
+			clave.setText("");
+			nacimiento.setText("");
 			refrescar();
 		} catch (RuntimeException ex) {
 			Util.error(this, ex.getMessage());
@@ -84,7 +96,8 @@ public class PanelAdminSocios extends JPanel {
 			Util.error(this, "Ese socio ya está de baja.");
 			return;
 		}
-		if (!Util.confirmar(this, "¿Confirma dar de baja a " + s.getNombre() + "?")) return;
+		if (!Util.confirmar(this, "¿Confirma dar de baja a " + s.getNombre() + "?"))
+			return;
 		try {
 			admin.darDeBajaSocio(s, socios());
 			Util.info(this, s.getNombre() + " fue dado de baja y ya no podrá iniciar sesión.");

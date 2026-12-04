@@ -130,6 +130,4 @@ public class Entrada {
 		return n - 1;
 	}
 
-	
-
 }

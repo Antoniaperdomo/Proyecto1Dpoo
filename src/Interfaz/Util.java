@@ -29,10 +29,14 @@ public class Util {
 	}
 
 	public static boolean confirmar(Component padre, String msg) {
-		return JOptionPane.showConfirmDialog(padre, msg, "Confirmar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
+		return JOptionPane.showConfirmDialog(padre, msg, "Confirmar",
+				JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
 	}
 
-	/** Convierte "2027-01-31" en Date. Lanza IllegalArgumentException si esta mal escrita. */
+	/**
+	 * Convierte "2027-01-31" en Date. Lanza IllegalArgumentException si esta mal
+	 * escrita.
+	 */
 	public static Date fecha(String texto) {
 		try {
 			return FORMATO.parse(texto.trim());

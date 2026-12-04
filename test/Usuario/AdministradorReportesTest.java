@@ -58,19 +58,21 @@ public class AdministradorReportesTest {
 	// Ventas (RF 38)
 
 	private ArrayList<ItemVenta> items(ItemVenta[] itemVentas) {
-	    ArrayList<ItemVenta> lista = new ArrayList<ItemVenta>();
-	    for (ItemVenta i : itemVentas) {
-	        lista.add(i);
-	    }
-	    return lista;
+		ArrayList<ItemVenta> lista = new ArrayList<ItemVenta>();
+		for (ItemVenta i : itemVentas) {
+			lista.add(i);
+		}
+		return lista;
 	}
 
 	private VentaTienda ventaTienda(Date fecha) {
-	    return new VentaTienda(fecha, ana, items(new ItemVenta[] { new ItemVenta(new Articulo("Balon", 100000, "Futbol"), 1) }), 0);
+		return new VentaTienda(fecha, ana,
+				items(new ItemVenta[] { new ItemVenta(new Articulo("Balon", 100000, "Futbol"), 1) }), 0);
 	}
 
 	private VentaCafeteria ventaCafeteria(Date fecha) {
-	    return new VentaCafeteria(fecha, luis, items(new ItemVenta[] { new ItemVenta(new Bebida("Cafe", 3000, Bebida.CALIENTE), 2) }), 0);
+		return new VentaCafeteria(fecha, luis,
+				items(new ItemVenta[] { new ItemVenta(new Bebida("Cafe", 3000, Bebida.CALIENTE), 2) }), 0);
 	}
 
 	@Test
@@ -147,7 +149,7 @@ public class AdministradorReportesTest {
 				() -> admin.reporteVentasPorPeriodo(new ArrayList<Venta>(), dia(10), "anual"));
 	}
 
-	//Inventario e instalaciones (RF 35)
+	// Inventario e instalaciones (RF 35)
 
 	@Test
 	public void reporteEstadoInventarioListaLasUbicacionesYLasCantidades() {
@@ -313,11 +315,11 @@ public class AdministradorReportesTest {
 	// Entrenamientos (RF 35, 38, 24)
 
 	private SesionEntrenamiento sesion(int dia, Socio[] convocados) {
-	    SesionEntrenamiento s = new SesionEntrenamiento(dia(dia), 8, 1.5, entrenador, "Tenis 1");
-	    for (Socio c : convocados) {
-	        s.convocarJugador(c);
-	    }
-	    return s;
+		SesionEntrenamiento s = new SesionEntrenamiento(dia(dia), 8, 1.5, entrenador, "Tenis 1");
+		for (Socio c : convocados) {
+			s.convocarJugador(c);
+		}
+		return s;
 	}
 
 	@Test

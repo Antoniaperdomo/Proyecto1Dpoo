@@ -14,11 +14,13 @@ public class ExternoTest {
 		assertTrue(e.isEstudianteUniversidad());
 		assertFalse(new Externo(8, "Ana", "ana", "1234", new Date(0), false).isEstudianteUniversidad());
 	}
+
 	@Test
 	public void externoEsParticipanteYCalculaSuEdad() {
 		Participante p = new Externo(7, "Pedro", "pedro", "1234", new Date(0), false);
 		assertTrue(p.getEdad() >= 55);
 	}
+
 	@Test
 	public void laEdadSeCalculaIgualParaTodosLosUsuarios() {
 		Date nacimiento = new Date(0);

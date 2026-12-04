@@ -44,7 +44,8 @@ public class Fixture {
 		return new Socio(id, "Socio" + id, "socio" + id, "1234", fecha("1990-01-01"), 0, true);
 	}
 
-	//Socio inscrito en una disciplina con un ELO dado (1000 = principiante, 1200 = intermedio).
+	// Socio inscrito en una disciplina con un ELO dado (1000 = principiante, 1200 =
+	// intermedio).
 	public static Socio socioEnDisciplina(int id, String disciplina, int elo) {
 		Socio s = socio(id);
 		InscripcionIndividual insc = s.inscribirse(disciplina);
@@ -61,7 +62,8 @@ public class Fixture {
 				fecha("2020-01-01"));
 	}
 
-	// Equipo mayor de edad con {@code jugadores} socios; los ids empiezan en idBase. 
+	// Equipo mayor de edad con {@code jugadores} socios; los ids empiezan en
+	// idBase.
 	public static Equipo equipoFutbol(String nombre, int jugadores, int idBase) {
 		Equipo e = new Equipo(nombre, new Futbol(), 20, new Categoria(Categoria.MAYORES),
 				new ArrayList<JugadorEquipo>(), new ArrayList<Suspension>(), true);

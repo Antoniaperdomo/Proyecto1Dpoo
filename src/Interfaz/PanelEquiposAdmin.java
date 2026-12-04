@@ -1,6 +1,7 @@
 package Interfaz;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.util.ArrayList;
 
 import javax.swing.JButton;
@@ -42,38 +43,6 @@ public class PanelEquiposAdmin extends PanelDeporteBase {
 	private final DefaultTableModel modelo = modeloTabla(
 			new String[] { "Nombre", "Deporte", "Categoría", "Jugadores", "Estado" });
 	private final JTable tabla = new JTable(modelo);
-
-	public PanelEquiposAdmin(DatosClub datos, Administrador admin) {
-		super(datos);
-		this.admin = admin;
-		setLayout(new BorderLayout());
-
-		JButton botonCrear = new JButton("Crear equipo");
-		botonCrear.addActionListener(e -> crearEquipo());
-		JPanel crear = seccion(
-				"Crear un equipo", fila(new JLabel("Nombre:"), campoNombre, new JLabel("Deporte:"), comboDeporte,
-						new JLabel("Categoría:"), comboCategoria),
-				fila(new JLabel("Cupo máximo:"), spinnerCupo, botonCrear));
-
-		JButton botonInscribir = new JButton("Inscribir");
-		botonInscribir.addActionListener(e -> inscribirSocio());
-		JPanel inscribir = seccion("Inscribir un socio en un equipo",
-				fila(new JLabel("Equipo:"), comboEquipoInscribir, new JLabel("Socio:"), comboSocio),
-				fila(new JLabel("Posición:"), campoPosicion, new JLabel("Camiseta:"), spinnerCamiseta, botonInscribir));
-
-		JButton botonBaja = new JButton("Dar de baja");
-		botonBaja.addActionListener(e -> darDeBaja());
-		JPanel baja = seccion("Dar de baja un equipo", fila(new JLabel("Equipo:"), comboEquipoBaja, botonBaja));
-
-		add(columna(crear, inscribir, baja), BorderLayout.NORTH);
-
-		add(new JScrollPane(tabla), BorderLayout.CENTER);
-		JButton botonJugadores = new JButton("Ver jugadores del equipo seleccionado");
-		botonJugadores.addActionListener(e -> verJugadores());
-		add(fila(botonJugadores), BorderLayout.SOUTH);
-
-		refrescar();
-	}
 
 	@Override
 	public void refrescar() {
@@ -163,6 +132,41 @@ public class PanelEquiposAdmin extends PanelDeporteBase {
 					+ "\n";
 		}
 		mostratTexto("Equipo " + equipo.getNombre(), texto);
+	}
+
+	public PanelEquiposAdmin(DatosClub datos, Administrador admin) {
+		super(datos);
+		this.admin = admin;
+		setLayout(new BorderLayout());
+
+		JButton botonCrear = new JButton("Crear equipo");
+		botonCrear.addActionListener(e -> crearEquipo());
+		JPanel crear = seccion("Crear un equipo",
+				new JPanel[] {
+						fila(new Component[] { new JLabel("Nombre:"), campoNombre, new JLabel("Deporte:"), comboDeporte,
+								new JLabel("Categoría:"), comboCategoria }),
+						fila(new Component[] { new JLabel("Cupo máximo:"), spinnerCupo, botonCrear }) });
+
+		JButton botonInscribir = new JButton("Inscribir");
+		botonInscribir.addActionListener(e -> inscribirSocio());
+		JPanel inscribir = seccion("Inscribir un socio en un equipo", new JPanel[] {
+				fila(new Component[] { new JLabel("Equipo:"), comboEquipoInscribir, new JLabel("Socio:"), comboSocio }),
+				fila(new Component[] { new JLabel("Posición:"), campoPosicion, new JLabel("Camiseta:"), spinnerCamiseta,
+						botonInscribir }) });
+
+		JButton botonBaja = new JButton("Dar de baja");
+		botonBaja.addActionListener(e -> darDeBaja());
+		JPanel baja = seccion("Dar de baja un equipo",
+				new JPanel[] { fila(new Component[] { new JLabel("Equipo:"), comboEquipoBaja, botonBaja }) });
+
+		add(columna(new JPanel[] { crear, inscribir, baja }), BorderLayout.NORTH);
+
+		add(new JScrollPane(tabla), BorderLayout.CENTER);
+		JButton botonJugadores = new JButton("Ver jugadores del equipo seleccionado");
+		botonJugadores.addActionListener(e -> verJugadores());
+		add(fila(new Component[] { botonJugadores }), BorderLayout.SOUTH);
+
+		refrescar();
 	}
 
 }
