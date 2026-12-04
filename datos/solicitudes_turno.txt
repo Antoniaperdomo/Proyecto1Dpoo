@@ -1,1 +1,2 @@
 # empleadoId;diaActual;inicioActual;finActual;diaPropuesto;inicioPropuesto;finPropuesto;estado
+30;lunes;8;16;lunes;5;16;rechazada

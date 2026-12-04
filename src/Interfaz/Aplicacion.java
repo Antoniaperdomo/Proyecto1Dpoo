@@ -6,7 +6,7 @@ import javax.swing.SwingUtilities;
 import Persistencia.DatosClub;
 import Persistencia.PersistenciaClub;
 
-/** Punto de entrada de la aplicacion grafica (reemplaza a la consola). */
+// Punto de entrada de la aplicacion grafica (reemplaza a la consola). 
 public class Aplicacion {
 	public static final String CARPETA_DATOS = "datos";
 
@@ -22,7 +22,7 @@ public class Aplicacion {
 		});
 	}
 
-	/** Guarda todo; se llama al cerrar la ventana principal. */
+	// Guarda todo; se llama al cerrar la ventana principal.
 	public static void guardar(DatosClub datos) {
 		try {
 			PersistenciaClub.guardar(datos, CARPETA_DATOS);
