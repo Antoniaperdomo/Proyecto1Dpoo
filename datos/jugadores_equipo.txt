@@ -13,3 +13,5 @@ Leones;18;Delantero;10;0;0
 Leones;19;Delantero;7;0;0
 Leones;22;Defensa;22;0;0
 Leones;23;Delantero;23;0;0
+Pumas;10;Prueba;10;0;0
+Pumas;11;Prueba;11;0;0

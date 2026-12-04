@@ -19,3 +19,5 @@ ENTRENADOR;31;Elena Entrenadora;elena;1234;1988-05-05 00:00:00;2021-02-01 00:00:
 FISIOTERAPEUTA;32;Marta Fisio;marta;1234;1990-03-03 00:00:00;2021-06-01 00:00:00;0;;
 EXTERNO;40;Julian Externo;julian;1234;2000-09-09 00:00:00;;;;false
 EXTERNO;41;Laura Externa;laurae;1234;1999-01-20 00:00:00;;;;true
+SOCIO;42;Prueba;prueba1;1234;2000-01-01 00:00:00;;0;true;
+SOCIO;43;Pruab2;prueba2;1234;2000-01-01 00:00:00;;0;true;
