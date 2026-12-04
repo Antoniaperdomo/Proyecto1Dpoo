@@ -1,1 +1,7 @@
 # partidoId;socioId;setsGanados;gamesGanados;aces;erroresNoForzados;puntosTotales
+1;10;2;0;0;0;0
+1;11;1;0;0;0;0
+2;10;2;0;0;0;0
+2;11;2;0;0;0;0
+3;10;3;0;0;0;0
+3;11;2;0;0;0;0

@@ -1,3 +1,5 @@
 # nombre;deporte;categoria;cupoMax;activo
-Tigres;FUTBOL;MAYORES;15;true
-Leones;FUTBOL;MAYORES;15;true
+Tigres;FUTBOL;MAYORES;15;false
+Leones;FUTBOL;MAYORES;15;false
+Pumas;BALONCESTO;MAYORES;10;true
+Prueba;FUTBOL;SUB13;15;true

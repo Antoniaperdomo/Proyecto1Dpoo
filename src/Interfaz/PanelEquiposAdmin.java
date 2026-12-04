@@ -131,7 +131,7 @@ public class PanelEquiposAdmin extends PanelDeporteBase {
 			texto += "  #" + j.getNumeroCamiseta() + " " + j.getParticipante().getNombre() + " - " + j.getPosiccion()
 					+ "\n";
 		}
-		mostratTexto("Equipo " + equipo.getNombre(), texto);
+		mostrarTexto("Equipo " + equipo.getNombre(), texto);
 	}
 
 	public PanelEquiposAdmin(DatosClub datos, Administrador admin) {

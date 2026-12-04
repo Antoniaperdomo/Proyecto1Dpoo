@@ -76,12 +76,6 @@ public abstract class PanelDeporteBase extends JPanel {
 		return r == JOptionPane.YES_OPTION;
 	}
 
-	protected void mostratTexto(String titulo, String texto) {
-		JTextArea area = new JTextArea(texto, 18, 60);
-		area.setEditable(false);
-		JOptionPane.showMessageDialog(this, new JScrollPane(area), titulo, JOptionPane.PLAIN_MESSAGE);
-	}
-
 	protected boolean dialogoFormulario(String titulo, JPanel formulario) {
 		int r = JOptionPane.showConfirmDialog(this, formulario, titulo, JOptionPane.OK_CANCEL_OPTION,
 				JOptionPane.PLAIN_MESSAGE);

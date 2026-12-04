@@ -1,1 +1,4 @@
 # id;fecha;disciplina;instalacion;programadoPorEntrenador;finalizado;jugadores
+1;2026-12-10 10:00:00;TENIS;Tenis 1;false;true;10,11
+2;2026-12-10 10:00:00;TENIS;Tenis 1;false;true;10,11
+3;2026-12-10 10:00:00;TENIS;Tenis 1;false;true;10,11
