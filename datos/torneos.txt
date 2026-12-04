@@ -1,1 +1,2 @@
+# id;tipo;nombre;deporte;categoria;nivel;modalidad;cupos;fechaInicio;fechaLimiteReserva;tarifa;porcentajeBono;estado;rondaActual;avanzan;premios
 1;RECREATIVO;Torneo;FUTBOL;SUB13;;;200;2026-12-01 00:00:00;2026-11-30 00:00:00;0.0;10;ABIERTO;0;;

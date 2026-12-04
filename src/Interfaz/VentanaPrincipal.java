@@ -59,13 +59,13 @@ public class VentanaPrincipal extends JFrame {
 		t.addTab("Reservar", new PanelSocioReservar(datos, (Socio) usuario));
 		t.addTab("Partido práctica", new PanelPartidoPractica(datos, (Socio) usuario)); // Fede
 		t.addTab("Torneos", new PanelTorneosSocio(datos, (Socio) usuario)); // Fede
-		t.addTab("Comprar", new PanelPendiente("Socio: compras")); // David
+		t.addTab("Comprar", new PanelComprar(datos, usuario)); // David
 	}
 
 	// EMPLEADO (entrenador / fisioterapeuta)
 	private void armarEmpleado(JTabbedPane t) {
 		t.addTab("Mi turno", new PanelEmpleadoTurno(datos, (Empleado) usuario));
-		t.addTab("Comprar", new PanelPendiente("Empleado: compras")); // David
+		t.addTab("Comprar", new PanelComprar(datos, usuario)); // David
 		t.addTab("Torneos", new PanelTorneosParticipantes(datos, (Participante) usuario, true)); // Fede
 		if (usuario instanceof Entrenador) {
 			t.addTab("Entrenamientos", new PanelPendiente("Entrenador: sesiones y asistencia")); // David
