@@ -100,11 +100,7 @@ public abstract class Venta {
 		this.puntosRedimidos = puntos;
 	}
 
-	/**
-	 * HU28: usa un bono de torneo como descuento. No es acumulable con el codigo de
-	 * empleado ni con puntos. El bono queda como porcentaje de descuento de la
-	 * venta y solo se marca usado al confirmar.
-	 */
+
 	public void aplicarBono(BonoDescuento bono) {
 		verificarNoConfirmada();
 		if (bono == null) {
@@ -156,6 +152,9 @@ public abstract class Venta {
 	}
 
 	public abstract double calcularTotal();
+	public double calcularIngresoNeto() {
+		return calcularBase();
+	}
 
 	public int calcularPuntos() {
 		return (int) (calcularTotal() * PORCENTAJE_PUNTOS);

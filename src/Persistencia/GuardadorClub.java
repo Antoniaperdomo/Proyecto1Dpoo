@@ -1,6 +1,7 @@
 package Persistencia;
 
 import static Persistencia.Formato.esc;
+
 import static Persistencia.Formato.fecha;
 import static Persistencia.Formato.linea;
 import static Persistencia.Formato.lista;
@@ -55,6 +56,7 @@ import Tienda.Ubicacion;
 import Tienda.Venta;
 import Tienda.VentaCafeteria;
 import Tienda.VentaTienda;
+import Tienda.Mensualidad;
 import Usuario.Administrador;
 import Usuario.Empleado;
 import Usuario.Entrenador;
@@ -89,6 +91,7 @@ public class GuardadorClub {
 		turnos(d, carpeta);
 		sugerencias(d, carpeta);
 		ventas(d, carpeta);
+		mensualidades(d, carpeta);
 		GuardadorTorneos.guardar(d, carpeta);
 	}
 
@@ -483,6 +486,13 @@ public class GuardadorClub {
 		escribir(carpeta, PersistenciaClub.VENTAS,
 				"id;tipo;fecha;compradorId;porcentajeDescuento;puntosRedimidos;porcentajePropina", filasVentas);
 		escribir(carpeta, PersistenciaClub.VENTAS_ITEMS, "ventaId;producto;cantidad", filasItems);
+	}
+	private static void mensualidades(DatosClub d, Path carpeta) throws IOException {
+		List<String> filas = new ArrayList<String>();
+		for (Mensualidad m : d.getRegistroMensualidades().getMensualidades()) {
+			filas.add(linea(esc(m.getSocio().getId()), fecha(m.getFecha()), String.valueOf(m.getValor())));
+		}
+		escribir(carpeta, PersistenciaClub.MENSUALIDADES, "socioId;fecha;valor", filas);
 	}
 
 	// Escritura de un archivo (temporal + renombrar)

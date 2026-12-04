@@ -2,6 +2,7 @@ package Persistencia;
 
 import java.util.ArrayList;
 
+
 import Administradores.SolicitudCambioTurno;
 import Administradores.SugerenciaProducto;
 import Administradores.Turno;
@@ -16,11 +17,13 @@ import Tienda.Inventario;
 import Tienda.Producto;
 import Tienda.RegistroVentas;
 import Tienda.Ubicacion;
+import Tienda.RegistroMensualidades;
 import Torneos.Torneo;
 import Usuario.Empleado;
 import Usuario.Entrenador;
 import Usuario.Socio;
 import Usuario.Usuario;
+
 
 /**
  * Todo el estado del club en memoria. Es lo que se carga al iniciar y lo que se
@@ -45,6 +48,7 @@ public class DatosClub {
 	private final ArrayList<Ubicacion> ubicaciones = new ArrayList<Ubicacion>();
 	private final Inventario inventario = new Inventario();
 	private final RegistroVentas registroVentas = new RegistroVentas();
+	private final RegistroMensualidades registroMensualidades = new RegistroMensualidades();
 	private final ArrayList<Torneo> torneos = new ArrayList<Torneo>();
 
 	public ArrayList<Usuario> getUsuarios() {
@@ -105,6 +109,9 @@ public class DatosClub {
 
 	public RegistroVentas getRegistroVentas() {
 		return registroVentas;
+	}
+	public RegistroMensualidades getRegistroMensualidades() {
+		return registroMensualidades;
 	}
 
 	public ArrayList<Torneo> getTorneos() { // junto a los otros getters

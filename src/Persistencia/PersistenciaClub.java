@@ -40,6 +40,7 @@ public class PersistenciaClub {
 	public static final String SUGERENCIAS = "sugerencias.txt";
 	public static final String VENTAS = "ventas.txt";
 	public static final String VENTAS_ITEMS = "ventas_items.txt";
+	public static final String MENSUALIDADES = "mensualidades.txt";
 
 	// Carga el estado del club. Si la carpeta no existe, devuelve un club vacío. */
 	public static DatosClub cargar(String carpeta) throws IOException {

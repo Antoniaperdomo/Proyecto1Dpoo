@@ -59,3 +59,5 @@
 13;17;asistio;4.2;
 13;18;asistio;3.8;
 13;19;asistio;4.8;
+14;10;asistio;;
+14;11;falto;;
