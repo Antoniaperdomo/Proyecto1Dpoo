@@ -44,7 +44,7 @@ public class VentanaPrincipal extends JFrame {
 		t.addTab("Sugerencias", new PanelAdminSugerencias(datos, (Administrador) usuario));
 		t.addTab("Socios", new PanelAdminSocios(datos, (Administrador) usuario));
 		t.addTab("Equipos", new PanelEquiposAdmin(datos, (Administrador) usuario)); // Fede
-		t.addTab("Inventario", new PanelPendiente("Admin: inventario")); // David
+		t.addTab("Inventario", new PanelAdminInventario(datos, (Administrador) usuario)); // David
 		t.addTab("Reportes", new PanelAdminReportes(datos, (Administrador) usuario));
 		t.addTab("Torneos", new PanelTorneosAdmin(datos, (Administrador) usuario)); // Fede
 		t.addTab("Gráficas deportes", new PanelGraficasDeportes(datos)); // Fede
