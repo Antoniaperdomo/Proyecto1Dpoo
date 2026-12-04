@@ -1,0 +1,1 @@
+# torneoId;tipoCupo;tarifaPagada;equipo;jugador1Id;jugador2Id
