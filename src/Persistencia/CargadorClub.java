@@ -1,6 +1,7 @@
 package Persistencia;
 
 import java.io.IOException;
+
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -57,6 +58,7 @@ import Tienda.Ubicacion;
 import Tienda.Venta;
 import Tienda.VentaCafeteria;
 import Tienda.VentaTienda;
+import Tienda.Mensualidad;
 import Usuario.Administrador;
 import Usuario.Empleado;
 import Usuario.Entrenador;
@@ -102,6 +104,7 @@ public class CargadorClub {
 		turnos(d, carpeta);
 		sugerencias(d, carpeta);
 		ventas(d, carpeta);
+		mensualidades(d, carpeta);
 		CargadorTorneos.cargar(d, carpeta);
 		return d;
 	}
@@ -580,6 +583,14 @@ public class CargadorClub {
 				}
 				v.restaurarConfirmada(f.enteroOpcional(5, 0));
 				d.getRegistroVentas().registrar(v);
+			}
+		});
+	}
+	private static void mensualidades(final DatosClub d, Path carpeta) throws IOException {
+		recorrer(carpeta, PersistenciaClub.MENSUALIDADES, new ProcesadorFila() {
+			public void procesar(Fila f) throws IOException {
+				Socio s = socio(d, f, f.entero(0));
+				d.getRegistroMensualidades().registrar(new Mensualidad(s, f.fecha(1), f.decimal(2)));
 			}
 		});
 	}

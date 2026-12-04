@@ -28,6 +28,15 @@ public class RegistroVentas {
 		}
 		return resultado;
 	}
+	public double ingresoNeto(Class<? extends Venta> tipo, Date desde, Date hasta) {
+		double total = 0;
+		for (Venta v : consultarPorFecha(desde, hasta)) {
+			if (tipo.isInstance(v)) {
+				total += v.calcularIngresoNeto();
+			}
+		}
+		return total;
+	}
 
 	public Map<String, Double> totalesPorRubro(Date desde, Date hasta) {
 		Map<String, Double> totales = new LinkedHashMap<String, Double>();
