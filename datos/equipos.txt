@@ -1,2 +1,3 @@
 # nombre;deporte;categoria;cupoMax;activo
 Tigres;FUTBOL;MAYORES;15;true
+Leones;FUTBOL;MAYORES;15;true

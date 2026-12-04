@@ -1,1 +1,25 @@
 # ventaId;producto;cantidad
+1;Galletas;1
+2;Raqueta;2
+2;Pelotas;4
+3;Pelotas;4
+3;Raqueta;2
+4;Limonada;1
+4;Cafe;1
+4;Galletas;2
+5;Pelotas;2
+6;Pelotas;2
+6;Raqueta;1
+7;Pelotas;4
+7;Raqueta;1
+8;Raqueta;1
+9;Raqueta;1
+9;Pelotas;2
+10;Cafe;2
+10;Galletas;2
+10;Limonada;2
+11;Cafe;2
+12;Limonada;1
+12;Galletas;2
+13;Pelotas;1
+13;Raqueta;1

@@ -1,2 +1,11 @@
 # equipo;socioId;posicion;numeroCamiseta;amarillasInternas;amarillasCompetencia
 Tigres;10;Portero;1;0;0
+Tigres;11;Defensa;2;0;0
+Tigres;12;Mediocampista;8;0;0
+Tigres;13;Delantero;9;0;0
+Tigres;14;Delantero;11;0;0
+Leones;15;Portero;1;0;0
+Leones;16;Defensa;4;0;0
+Leones;17;Mediocampista;6;0;0
+Leones;18;Delantero;10;0;0
+Leones;19;Delantero;7;0;0

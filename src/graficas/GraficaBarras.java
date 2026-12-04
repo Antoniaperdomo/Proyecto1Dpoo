@@ -40,13 +40,14 @@ public class GraficaBarras extends JPanel {
 		double max = 0;
 		for (double v : valores) max = Math.max(max, v);
 		if (max <= 0) max = 1;
+		if (max < 10) max = Math.ceil(max); // para valores pequenos, el eje queda en enteros
 		// ejes y lineas guia (5 divisiones)
 		for (int k = 0; k <= 5; k++) {
 			int y = arriba + h - (int) (h * k / 5.0);
 			g.setColor(new Color(0xDDDDDD));
 			g.drawLine(izq, y, izq + w, y);
 			g.setColor(Color.BLACK);
-			g.drawString(String.format("%.0f", max * k / 5.0), 5, y + 4);
+			g.drawString(max < 10 ? String.format("%.1f", max * k / 5.0) : String.format("%.0f", max * k / 5.0), 5, y + 4);
 		}
 		g.drawString(ejeY, 5, arriba - 8);
 		g.drawLine(izq, arriba, izq, arriba + h);
